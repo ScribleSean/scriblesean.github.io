@@ -109,9 +109,11 @@
   .title img, .title > span { width: 48px !important; height: 48px !important; }
   .introFoot > p { font-size: 16px; }
   .shot img, .film video { border-radius: 10px; }
-  .filmPlay { left: 10px; bottom: 10px; width: 40px; height: 40px; min-height: 0; padding: 0; justify-content: center; }
+  /* Below the picture, so the controls never sit on what the film shows. */
+  .film { padding-bottom: 52px; }
+  .filmPlay { left: 0; bottom: 0; width: 44px; height: 44px; min-height: 0; padding: 0; justify-content: center; }
   .playLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .filmPause { right: 10px; bottom: 10px; width: 36px; height: 36px; }
+  .filmPause { right: 0; bottom: 0; width: 44px; height: 44px; }
   .sections section { grid-template-columns: 1fr; }
   .sectionIndex { grid-row: auto; margin: 0 0 6px; }
   .gallery > figure:only-child { grid-template-columns: 1fr; gap: 0; }

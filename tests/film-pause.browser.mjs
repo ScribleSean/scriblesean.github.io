@@ -44,7 +44,8 @@ try {
   const box = await touchButton.boundingBox();
   const videoBox = await touchPage.locator('video').boundingBox();
   assert.ok(box.width >= 32 && box.height >= 32);
-  assert.ok(box.x >= videoBox.x && box.y >= videoBox.y && box.x + box.width <= videoBox.x + videoBox.width && box.y + box.height <= videoBox.y + videoBox.height);
+  // On phones the control sits under the picture, within its width, so it never covers what the film shows.
+  assert.ok(box.y >= videoBox.y + videoBox.height && box.x >= videoBox.x && box.x + box.width <= videoBox.x + videoBox.width);
   await touchButton.tap();
   await paused(touchPage, true);
   assert.equal(await touchButton.getAttribute('aria-pressed'), 'true');
