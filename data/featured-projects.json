@@ -83,7 +83,7 @@
         {
           "title": "Will the week last?",
           "body": [
-            "Each limit gets one forecast, like \"Claude may run out Thu 11 PM\". The dashboard and the menu bar show the same one.",
+            "Each limit gets one forecast, like \"Claude may run out Fri 2 PM\". The dashboard and the menu bar show the same one.",
             "The menu bar telescope fills as the week is used. Its star is a dot when the limit lasts to the reset, and a bar when it won't."
           ]
         },
