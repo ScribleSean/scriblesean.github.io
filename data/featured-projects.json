@@ -76,7 +76,7 @@
         "poster": "/projects/observatory/observatory.jpg",
         "width": 1920,
         "height": 1080,
-        "label": "Observatory's Limits view with fictional data: a forecast of when the weekly limit may run out, with past weeks for the month, switching to this week and back.",
+        "label": "Close view of Observatory's Limits page: the headline Claude may run out Fri 2 PM, its numbers, and the chart where the projected line reaches 100% before the reset. All data is fictional.",
         "sound": false
       },
       "sections": [
