@@ -1,6 +1,6 @@
 # Feature map
 
-This table lists what a visitor can do and which test checks it. `npm test` runs in CI before every deploy. The `tests/*.browser.mjs` scripts need Playwright, which is not a project dependency, so nothing runs them.
+This table lists what a visitor can do and which test checks it. `npm test` runs in CI before every deploy, and `npm run test:built` checks the exported `out/` after the build. The `tests/*.browser.mjs` scripts need Playwright, which is not a project dependency, so nothing runs them.
 
 | Feature | How a visitor reaches it | Checked by |
 | --- | --- | --- |
@@ -15,12 +15,12 @@ This table lists what a visitor can do and which test checks it. `npm test` runs
 | Messages: compose, edit, send, email fallback | Messages in the dock | `message-thread.test.ts`, `message-transport.test.ts` |
 | Photos, Settings | dock | none |
 | Slippi: back to the video | dock | `scene-state.test.ts` (restore-game) |
-| Name and role line; Portfolio, Résumé and Contact links | `/`, top left and footer | none |
+| Name and role line; Portfolio, Résumé and Contact links | `/`, top left and footer | `room-header.browser.mjs` (name clears the time button at 320–375 px) (not run) |
 | Portfolio page | `/portfolio/` | none (built by `npm run build`) |
 | Project pages, light and dark | `/projects/`, `/projects/<slug>/` | `featured-projects.test.ts` (content, images, links, privacy) |
 | Resume page and PDF | `/resume/`, Files | none |
-| Share image, sitemap, robots | `/og.png`, `/sitemap.xml`, `/robots.txt` | `seo.test.ts` (sitemap) |
-| Canonical URLs and structured data (WebSite, ProfilePage) | every page; `/`, `/portfolio/` | `seo.test.ts` |
+| Share image, sitemap, robots | `/og.png`, `/sitemap.xml`, `/robots.txt` | `seo.test.ts` (sitemap); `built-site.check.ts` (one site across canonical, sitemap, robots) |
+| Canonical URLs, link previews and structured data (WebSite, ProfilePage) | every page; `/`, `/portfolio/` | `seo.test.ts`; `built-site.check.ts` (every exported page's preview tags; no phone numbers or local paths in `out/`) |
 | Project source scrubbing | `npm run portfolio:gather` | `gather-scrub.test.ts`, `featured-projects.test.ts` |
 | Phone layout | any page under 640 px | `screen-alignment.browser.mjs` (CRT only, not run) |
 

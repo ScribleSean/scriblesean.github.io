@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
+    "test:built": "node --import tsx --test tests/built-site.check.ts",
     "portfolio:gather": "node scripts/portfolio-agent/gather.mjs",
     "portfolio:screenshots": "node scripts/portfolio-agent/screenshots.mjs",
     "test:browser": "node tests/desktop-usability.browser.mjs",
