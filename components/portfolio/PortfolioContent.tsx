@@ -38,9 +38,6 @@ export default function PortfolioContent({ onContact, embedded = false }: Portfo
     viewport.scrollTop += (section.getBoundingClientRect().top - bounds.top) / scale - (section.id === "top" ? 0 : header);
   }
 
-  const contactAction = onContact
-    ? <button type="button" onClick={onContact}>Message</button>
-    : <a href={`mailto:${contact.email}`}>Email</a>;
 
   return <main className={`${styles.portfolio} ${embedded ? "ledger-light" : ""}`} onClick={navigateSection}>
     <header className={styles.siteHeader} id="top">
@@ -51,6 +48,7 @@ export default function PortfolioContent({ onContact, embedded = false }: Portfo
           <a href="#experience">Experience</a>
           <a href="#research">Research</a>
           <a href={resumeHref} {...external}>Résumé</a>
+          {!embedded && <Link href="/">3D site ↗</Link>}
         </nav>
         {!embedded && <TimeToggle className={styles.time} />}
       </div>
@@ -143,11 +141,14 @@ export default function PortfolioContent({ onContact, embedded = false }: Portfo
           <p className={styles.label}>Contact</p>
           <h2><a href={`mailto:${contact.email}`}>{contact.email}</a></h2>
         </div>
-        {onContact && <div className={styles.contactActions}><button type="button" className={styles.primary} onClick={onContact}>Send a message</button></div>}
+        <div className={styles.contactActions}>
+          {onContact && <button type="button" className={styles.primary} onClick={onContact}>Send a message</button>}
+          <a className={styles.secondary} href={contact.github} {...external}>GitHub ↗</a>
+          <a className={styles.secondary} href={contact.linkedin} {...external}>LinkedIn ↗</a>
+        </div>
       </div>
       <div className={styles.footerMeta}>
         <span>Sean Arackal</span>
-        <span className={styles.footerLinks}>{contactAction}<a href={contact.github} {...external}>GitHub ↗</a><a href={contact.linkedin} {...external}>LinkedIn ↗</a></span>
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>

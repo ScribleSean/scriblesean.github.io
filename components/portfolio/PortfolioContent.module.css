@@ -85,7 +85,6 @@
 .contactCard h2 a:hover { color: var(--accent); }
 .contactActions { display: flex; flex-wrap: wrap; gap: 10px; }
 .footerMeta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 24px; color: var(--muted); font-size: 14px; }
-.footerLinks { display: flex; gap: 20px; }
 .footerMeta a, .footerMeta button { padding: 10px 0; border: 0; background: none; }
 .footerMeta a:hover, .footerMeta button:hover { color: var(--text); }
 
@@ -110,6 +109,8 @@
   .contactActions { width: 100%; }
   .contactActions > * { flex: 1 1 0; }
 }
+/* Five links share one row on the smallest phones. */
+@container portfolio (max-width: 360px) { .navigation { gap: 6px; font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .portfolio * { transition: none !important; } }
 
 /* As its own page (not inside the desktop), the page color runs edge to edge in either theme. */

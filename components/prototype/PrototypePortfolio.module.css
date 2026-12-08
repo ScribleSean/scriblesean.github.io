@@ -660,8 +660,12 @@
 .header nav {
   gap:17px
 }
-.header>a:last-child {
-  display:none
+.header {
+  flex-wrap:wrap;
+  gap:10px 16px
+}
+.header nav,.header>a:last-child {
+  font-size:12px
 }
 .hero {
   padding:30px 5% 40px
@@ -698,7 +702,13 @@
 .heroBottom>p {
   font-size:12px
 }
+/* Phones keep the desk link as a text row under the intro; the round photo needs more room. */
 .computerLink {
+  grid-column:1/-1;
+  justify-content:flex-start;
+  font-size:12px
+}
+.computerLink img {
   display:none
 }
 .roundLink {
@@ -871,7 +881,7 @@
 .heroEyebrow {
   letter-spacing:.02em
 }
-.header nav {
+.header nav,.header>a:last-child {
   font-size:11px
 }
 .years button {
@@ -919,8 +929,9 @@
 
 .page[data-custom-cursor="true"], .page[data-custom-cursor="true"] * { cursor: none !important; }
 
-.freelanceNote { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line, #ccc5b8); }
-.freelanceNote > span { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
-.freelanceNote h3 { margin: 0; font-size: 15px; font-weight: 400; }
-.freelanceNote h3 a { text-decoration: underline; text-underline-offset: 3px; }
-.freelanceNote p { margin: 0; font-size: 12px; opacity: .7; }
+.sideWork { display: grid; align-content: start; gap: 28px; padding: 27px 4px 0; }
+.sideWork > article > :first-child { margin: 0 0 10px; font: 9px/1.5 Arial; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.freelanceNote h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.freelanceNote h3 a { color: var(--text); }
+.freelanceNote h3 a:hover { color: var(--accent); }
+.freelanceNote p:last-child { margin: 4px 0 0; font-size: 14px; line-height: 1.55; color: var(--body); }

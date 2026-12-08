@@ -18,7 +18,12 @@
 .links { position: relative; z-index: 1; display: flex; gap: 18px; }
 .links a { padding-block: 8px; margin-block: -8px; color: var(--accent); font-size: 14px; font-weight: 550; }
 .links a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.teaser { grid-column: 1 / -1; background: transparent; box-shadow: none; border: 1px dashed var(--line-strong); }
+/* The teaser is a quiet line under the grid, not a card: it has one sentence to say. */
+.teaser { grid-column: 1 / -1; background: transparent; box-shadow: none; border-radius: 0; border-top: 1px dashed var(--line-strong); }
+.teaser .body { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 14px 0 0; }
+.teaser .top { flex: none; }
+.teaser :is(h2, h3) { flex: none; font-size: 16px; }
+.teaser .summary { flex: 1 1 260px; font-size: 14px; color: var(--muted); }
 .teaser:hover { box-shadow: none; transform: none; }
 .teaser :is(h2, h3) { color: var(--muted); }
 
