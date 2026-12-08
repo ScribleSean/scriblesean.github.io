@@ -903,7 +903,11 @@
 
 
 .page { container-type: inline-size; }
-.header nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.header nav a, .header>a:last-child, .computerLink { display: inline-flex; align-items: center; min-height: 44px; }
+/* The side-work labels line up with the iPad card's label wherever the card's padding changes. */
+.embedded .sideWork { padding-top: 20px; }
+@media (max-width: 760px) { .sideWork { padding-top: 20px; } .sideWork > article > :first-child { font-size: 8px; } }
+@media (max-width: 520px) { .sideWork { padding-inline: 18px; } .sideWork > article > :first-child { font-size: 9px; } }
 .timeline > * { min-width: 0; }
 @media (max-width: 760px) {
   .years button { flex: 1; min-width: 0; justify-content: center; padding: 10px 5px; }

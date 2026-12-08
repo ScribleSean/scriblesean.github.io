@@ -38,7 +38,6 @@ export default function PortfolioContent({ onContact, embedded = false }: Portfo
     viewport.scrollTop += (section.getBoundingClientRect().top - bounds.top) / scale - (section.id === "top" ? 0 : header);
   }
 
-
   return <main className={`${styles.portfolio} ${embedded ? "ledger-light" : ""}`} onClick={navigateSection}>
     <header className={styles.siteHeader} id="top">
       <div className={`${styles.wrap} ${styles.headerInner}`}>

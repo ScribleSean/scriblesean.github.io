@@ -22,10 +22,9 @@
 .teaser { grid-column: 1 / -1; background: transparent; box-shadow: none; border-radius: 0; border-top: 1px dashed var(--line-strong); }
 .teaser .body { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 14px 0 0; }
 .teaser .top { flex: none; }
-.teaser :is(h2, h3) { flex: none; font-size: 16px; }
+.teaser :is(h2, h3) { flex: none; font-size: 16px; color: var(--muted); }
 .teaser .summary { flex: 1 1 260px; font-size: 14px; color: var(--muted); }
 .teaser:hover { box-shadow: none; transform: none; }
-.teaser :is(h2, h3) { color: var(--muted); }
 
 @container (max-width: 640px) { .grid { grid-template-columns: 1fr; gap: 16px; } .body { padding: 16px 16px 18px; } }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; transform: none; } }
