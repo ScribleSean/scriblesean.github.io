@@ -17,6 +17,8 @@ try {
     const context = await browser.newContext(device);
     const page = await context.newPage();
     let youtubeRequests = 0;
+    // With reduced motion the video stays paused, and YouTube's script loads only once it plays.
+    const expectedYoutube = device.reducedMotion === 'reduce' ? 0 : 1;
     page.on('request', r => { if (r.url().includes('youtube.com/iframe_api')) youtubeRequests++; });
     await context.route(/youtube|ytimg|googlevideo/, route => route.abort());
     const errors = [];
@@ -66,13 +68,13 @@ try {
       assert.equal(after, before, `${device.name}: ${label} must stop rendering when idle`);
     };
     await settle('room');
-    assert.equal(youtubeRequests, 1, 'Video must initialize on first load');
+    assert.equal(youtubeRequests, expectedYoutube, 'Video must initialize on first load, unless reduced motion keeps it paused');
     const canvas = await page.locator('canvas').evaluate(c => ({ width: c.width, height: c.height }));
     assert(canvas.width <= device.viewport.width * device.deviceScaleFactor + 2, 'Canvas exceeds physical display width');
     const buffers = await page.evaluate(() => window.__scenePerf.buffers);
     await page.getByRole('button', { name: /^Go to the desk$/ }).click();
     await settle('desk');
-    assert.equal(youtubeRequests, 1, 'Approach should initialize video once');
+    assert.equal(youtubeRequests, expectedYoutube, 'Approach should initialize video once');
     const geometryRebuiltOnApproach = (await page.evaluate(() => window.__scenePerf.buffers)) !== buffers;
     await page.getByRole('button', { name: 'Enter the CRT', exact: true }).click();
     // With the "fullscreen" phone setting the room unmounts behind a flat desktop and redraws on the way back.
@@ -111,7 +113,7 @@ try {
     // The CRT path keeps its first player. The flat path mounts the player twice more (flat desktop, then the room),
     // and each mount asks for the API again only if the last load failed, so at most one request per mount.
     if (flat) assert(youtubeRequests <= 3, `Flat phone desktop loaded the player API ${youtubeRequests} times`);
-    else assert.equal(youtubeRequests, 1, 'Returning to room must keep the initialized player');
+    else assert.equal(youtubeRequests, expectedYoutube, 'Returning to room must keep the initialized player');
     assert.deepEqual(errors, []);
     results.push({ device: device.name, canvas, idleDraws: 0, geometryRebuiltOnApproach, lastFrame: await page.evaluate(() => window.__scenePerf.lastFrame) });
     await context.close();

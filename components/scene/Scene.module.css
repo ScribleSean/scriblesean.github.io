@@ -102,3 +102,5 @@
 :global(html[data-phase="golden"]) .identity p { color: #3f352a; }
 :global(html[data-phase="golden"]) .time { color: #3f352a; border-color: #3f352a40; }
 :global(html[data-phase="night"]) .time { color: #dcd8e4; border-color: #ffffff2e; }
+/* The full-screen phone desktop draws the screen at its real size, so the label goes back to normal size. */
+.experience .phoneScreen .screenHint, .experience[data-camera] .phoneScreen .screenHint { font-size: 14px; padding: 8px 16px; border-radius: 6px; }
