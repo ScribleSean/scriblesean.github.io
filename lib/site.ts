@@ -10,7 +10,8 @@ export const ogImage = {
 export const sceneViewport = { width: "device-width", initialScale: 1, themeColor: "#e7dece" };
 
 // How the desktop opens on touch phones after tapping the CRT.
-// "crt": stays inside the 3D monitor (small on phones). "fullscreen": fills the phone at native size.
+// "fullscreen" (default): fills the phone at native size. "crt": stays inside the 3D monitor, where the desktop
+// renders at about 0.4x on a phone (6px text), so it is kept only as an opt-in for testing.
 export type PhoneDesktop = "crt" | "fullscreen";
 const phoneDesktopOverride = process.env.NEXT_PUBLIC_PHONE_DESKTOP;
-export const phoneDesktop: PhoneDesktop = phoneDesktopOverride === "crt" || phoneDesktopOverride === "fullscreen" ? phoneDesktopOverride : "crt";
+export const phoneDesktop: PhoneDesktop = phoneDesktopOverride === "crt" || phoneDesktopOverride === "fullscreen" ? phoneDesktopOverride : "fullscreen";

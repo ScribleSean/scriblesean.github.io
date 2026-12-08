@@ -67,6 +67,9 @@ export default function MeleePlayer({ playing }: { playing: boolean }) {
   const player = useRef<YoutubePlayer | null>(null);
   const wantsPlayback = useRef(playing);
   const [status, setStatus] = useState<"loading" | "playing" | "blocked" | "error">("loading");
+  // YouTube's script loads on the first play, so a visitor who never plays it (reduced motion) fetches nothing from YouTube.
+  const [started, setStarted] = useState(playing);
+  if (playing && !started) setStarted(true);
 
   useEffect(() => {
     wantsPlayback.current = playing;
@@ -91,6 +94,7 @@ export default function MeleePlayer({ playing }: { playing: boolean }) {
   }, [playing]);
 
   useEffect(() => {
+    if (!started) return;
     let disposed = false;
     let instance: YoutubePlayer | undefined;
     const timeout = window.setTimeout(() => {
@@ -142,7 +146,7 @@ export default function MeleePlayer({ playing }: { playing: boolean }) {
       player.current = null;
       instance?.destroy();
     };
-  }, []);
+  }, [started]);
 
   return (
     <div className={styles.melee} aria-label="Silent Falco versus Marth TAS video">

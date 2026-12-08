@@ -18,7 +18,7 @@
 .youtube iframe { width: 133.333%; left: -16.666%; }
 .videoPoster { object-fit: cover; }
 .youtube { pointer-events: none; transition: opacity .15s; }
-.videoNotice { position: absolute; bottom: 76px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; width: max-content; max-width: 80%; background: #17151ddb; border-radius: 12px; padding: 16px 22px; font-size: 17px; }
+.videoNotice { position: absolute; z-index: 56; bottom: 76px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; width: max-content; max-width: 80%; background: #17151ddb; border-radius: 12px; padding: 16px 22px; font-size: 17px; }
 .videoNotice a { color: #c7b6ee; text-decoration: underline; }
 .screenHit { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; border: 0; padding: 0; color: white; background: transparent; z-index: 55; }
 .screenHit:focus-visible { outline: 5px solid #aebfed; outline-offset: -8px; }
@@ -28,7 +28,7 @@
 .entryButton { padding: 8px 14px; border: 0; border-radius: 999px; background: #f3ede3e6; color: #3f3a33; font: 500 14px var(--sans); box-shadow: 0 1px 2px rgb(60 50 40 / 12%); white-space: nowrap; cursor: pointer; }
 .entryButton:hover { color: #373044; }
 .fallback { position: absolute; inset: 0; display: grid; place-items: center; background: #e7dece; }
-.loadingDesk { display: grid; justify-items: center; gap: 16px; color: #756b5e; font: 14px/1.5 var(--sans); }
+.loadingDesk { display: grid; justify-items: center; gap: 16px; color: #5f5649; font: 14px/1.5 var(--sans); }
 .loadingMark { width: 38px; height: 30px; border: 1px solid #a89c8b; border-radius: 5px; position: relative; }
 .loadingMark::after { content: ""; position: absolute; width: 12px; height: 1px; background: #a89c8b; bottom: -6px; left: 12px; }
 .loadingDesk p { margin: 0; letter-spacing: .04em; }
@@ -42,6 +42,12 @@
 /* A tall phone crops the wide wallpaper; keep its tree and figure in view rather than the empty middle. */
 .phoneScreen [data-desktop-root] { background-position: 9% center; }
 .phoneDesktop:has(.reduceMotion) { animation: none; }
+/* A narrow window without the phone layout (a small desktop browser after a WebGL failure) still gets the screen at its own width. */
+@media (max-width: 640px) {
+  .fallbackDesktop { display: block; }
+  .fallbackDesktop .screen { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
+  .fallbackDesktop .glass { display: none; }
+}
 @keyframes phoneIn { from { opacity: 0; transform: scale(.985); } }
 .loadingApp { display: grid; min-height: 200px; place-items: center; color: #777; font: 14px system-ui, sans-serif; }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -57,7 +63,7 @@
   .footer { gap: 0 20px; }
   .bottom { bottom: max(14px, env(safe-area-inset-bottom)); gap: 8px; }
   .back { top: 14px; left: 14px; }
-  .identity { top: 20px; left: 20px; right: 120px; }
+  .identity { top: 20px; left: 20px; right: 150px; }
   .time { top: 18px; right: 16px; }
   .identity h1 { font-size: 30px; }
   .identity p { font-size: 15px; }

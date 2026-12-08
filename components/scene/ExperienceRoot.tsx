@@ -104,7 +104,8 @@ export default function ExperienceRoot({ prototype = false }: { prototype?: bool
     setOpenRequest({ app, id: openRequestCount.current });
   }, []);
 
-  const phoneOpen = phoneFull && state.mobileOpen;
+  // Any touch phone gets the full-size desktop when it opens flat, including the fallback after a WebGL failure.
+  const phoneOpen = phone && state.mobileOpen;
 
   useEffect(() => {
     const section = window.location.hash.slice(1);
@@ -196,15 +197,16 @@ export default function ExperienceRoot({ prototype = false }: { prototype?: bool
     <div className={`${styles.gameLayer} ${state.screen === "desktop" ? styles.minimized : ""}`} inert={state.screen === "desktop"}>
       {/* Moving the screen reloads the YouTube iframe. */}
       <MeleePlayer key={slot.generation} playing={shouldPlayGame(state, documentVisible, gamePaused)} />
+      {/* Inside the game layer so the video notice's link can sit above it. */}
+      {state.screen === "game" && <button type="button" className={styles.screenHit}
+        aria-label={state.camera === "entered" ? "Minimize Melee to desktop" : "Enter the CRT"}
+        onPointerEnter={() => dispatch({ type: "hover", over: true })}
+        onPointerLeave={() => dispatch({ type: "hover", over: false })}
+        onFocus={() => dispatch({ type: "hover", over: true })}
+        onBlur={() => dispatch({ type: "hover", over: false })}
+        onClick={(event) => { event.stopPropagation(); activateScreen(); }}
+      ><span className={styles.screenHint}>{state.camera === "entered" ? "Minimize to desktop" : "Open the desktop"}</span></button>}
     </div>
-    {state.screen === "game" && <button type="button" className={styles.screenHit}
-      aria-label={state.camera === "entered" ? "Minimize Melee to desktop" : "Enter the CRT"}
-      onPointerEnter={() => dispatch({ type: "hover", over: true })}
-      onPointerLeave={() => dispatch({ type: "hover", over: false })}
-      onFocus={() => dispatch({ type: "hover", over: true })}
-      onBlur={() => dispatch({ type: "hover", over: false })}
-      onClick={(event) => { event.stopPropagation(); activateScreen(); }}
-    ><span className={styles.screenHint}>{state.camera === "entered" ? "Minimize to desktop" : "Open the desktop"}</span></button>}
     <div className={styles.glass} />
   </div>;
 

@@ -5,8 +5,8 @@ This table lists what a visitor can do and which test checks it. `npm test` runs
 | Feature | How a visitor reaches it | Checked by |
 | --- | --- | --- |
 | 3D desk: approach, rotate, zoom, back | `/`, click or drag the scene | `scene-state.test.ts` (camera states); `camera-motion.browser.mjs` (not run) |
-| Melee video on the CRT, pause, reduced motion | `/`, plays on load; "Pause video" | `scene-state.test.ts` (when it plays); `video-autoplay.browser.mjs` (not run) |
-| Video fallback notice and "Watch the original" link | `/` when YouTube won't play | none |
+| Melee video on the CRT, pause, reduced motion | `/`, plays on load; "Pause video" | `scene-state.test.ts` (when it plays); `video-autoplay.browser.mjs`, `video-fallback.browser.mjs` (reduced motion loads nothing from YouTube) (not run) |
+| Video fallback notice and "Watch the original" link | `/` when YouTube won't play | `video-fallback.browser.mjs` (not run) |
 | Enter the CRT desktop, contact shortcut | `/`, "Enter the CRT" or "Contact" | `scene-state.test.ts` |
 | Reload after a failed desktop load | `/`, after a deploy replaced chunks | `desktop-load-recovery.browser.mjs` (not run) |
 | Desktop windows: open, move, resize, minimize, maximize, close | dock inside the CRT | `window-manager.test.ts`; `desktop-usability.browser.mjs` (not run) |
