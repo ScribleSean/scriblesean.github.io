@@ -60,7 +60,7 @@ export default function PrototypePortfolio({ embedded = false, onContact, onPhot
     if (viewport) viewport.scrollTop += (target.getBoundingClientRect().top - viewport.getBoundingClientRect().top) / (viewport.getBoundingClientRect().height / viewport.offsetHeight || 1);
   }
   const active = milestones.find(item => item.year === year)!;
-  return <main ref={root} className={`${styles.page} ${embedded ? styles.embedded : ""} ${reduced ? styles.reduced : ""}`} onClick={navigate}>
+  return <main ref={root} className={`ledger-light ${styles.page} ${embedded ? styles.embedded : ""} ${reduced ? styles.reduced : ""}`} onClick={navigate}>
     <div ref={cursor} className={styles.cursor} aria-hidden="true"><span>↗</span></div>
     <header className={styles.header}><a href="#top" className={styles.monogram} aria-label="Sean Arackal, top">sa.</a><nav aria-label="Prototype navigation"><a href="#work">Work</a><a href="#path">My path</a><a href="/prototype/photos/">Photo box ↗</a></nav><a href="/resume/sean-arackal-resume.pdf" target="_blank" rel="noreferrer">Résumé ↗</a></header>
     <section id="top" className={styles.hero}>

@@ -36,3 +36,13 @@ test("the sitemap lists every public page with a date", () => {
   for (const path of publicPaths) assert.ok(urls.includes(`${siteUrl}${path}`), path);
   assert.ok(entries.every((e) => e.lastModified === featured.checkedThrough));
 });
+
+test("every page builds its title, description and link preview with pageMetadata", async () => {
+  const { readdirSync, readFileSync } = await import("node:fs");
+  const pages = (readdirSync(new URL("../app", import.meta.url), { recursive: true }) as string[]).filter((f) => f.endsWith("page.tsx"));
+  assert.ok(pages.length >= 8, `found ${pages.length} pages`);
+  for (const page of pages) {
+    const source = readFileSync(new URL(`../app/${page}`, import.meta.url), "utf8");
+    assert.match(source, /pageMetadata\(/, `app/${page} sets metadata without pageMetadata, so shared links miss og:url, title or description`);
+  }
+});

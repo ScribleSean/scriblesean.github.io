@@ -45,7 +45,7 @@ export default function ProjectFilm({ film, name }: { film: Film; name: string }
   return (
     <div className={styles.film}>
       {full ? (
-        <video key="full" ref={video} src={film.src} poster={film.poster} width={film.width} height={film.height} controls playsInline preload="auto" aria-label={`${name} film. ${film.label}`} />
+        <video key="full" ref={video} src={film.src} poster={film.poster} width={film.width} height={film.height} controls muted={!film.sound} playsInline preload="auto" aria-label={`${name} film. ${film.label}`} />
       ) : (
         <>
           <video key="loop" ref={video} src={film.loop} poster={film.poster} width={film.width} height={film.height} muted loop playsInline preload="metadata" aria-label={film.label}
