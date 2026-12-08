@@ -9,8 +9,8 @@ import { fileURLToPath } from "node:url";
 import { pdfText } from "./pdf-text";
 
 // This repo and everything under public/ are published. These checks cover every
-// tracked file, so a detail removed from one file can't survive in another
-// (the phone number left data/resume.json but stayed in the résumé PDF).
+// tracked file, including the résumé PDF's text, so a detail removed from one
+// file can't survive in another.
 
 const root = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const git = (...args: string[]) => execFileSync("git", ["-C", root, ...args], { encoding: "utf8" });
@@ -79,21 +79,6 @@ const RULES: { name: string; find: (text: string, file: string) => string[]; fix
   },
 ];
 
-// Known leaks waiting on the owner. Each needs a reason. No expiry date: CI runs
-// these tests before every deploy, so a date would block unrelated deploys.
-const EXCEPTIONS: { file: string; rule: string; reason: string }[] = [
-  {
-    file: "public/resume/sean-arackal-resume.pdf",
-    rule: "a phone number",
-    reason: "The résumé carries the owner's phone number on purpose.",
-  },
-  {
-    file: "public/resume/sean-arackal-resume.pdf",
-    rule: "internal process",
-    reason: "The owner keeps the résumé's skills line as written.",
-  },
-];
-
 function readTracked(file: string): string | null {
   const full = path.join(root, file);
   if (!existsSync(full)) return null;
@@ -111,8 +96,6 @@ test("tracked files hold no phone numbers, local paths or internal process notes
     for (const rule of RULES) {
       const hits = rule.find(text, file);
       if (!hits.length) continue;
-      const exception = EXCEPTIONS.find((e) => e.file === file && e.rule === rule.name);
-      if (exception) continue;
       problems.push(`${file}: ${rule.name} (${hits.length}x). ${rule.fix}`);
     }
   }
