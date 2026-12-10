@@ -44,6 +44,9 @@ jobs:
         run: npm run build
 
       - name: Check the exported site
+        env:
+          # The check expects every page, the sitemap and robots.txt to name this address.
+          NEXT_PUBLIC_SITE_URL: https://arackal.org
         run: npm run test:built
 
       - name: Upload Pages artifact

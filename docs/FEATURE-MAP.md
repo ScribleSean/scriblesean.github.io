@@ -20,7 +20,7 @@ This table lists what a visitor can do and which test checks it. `npm test` runs
 | Project pages, light and dark | `/projects/`, `/projects/<slug>/` | `featured-projects.test.ts` (content, images, links, privacy) |
 | Resume page and PDF | `/resume/`, Files | none |
 | Share image, sitemap, robots | `/og.png`, `/sitemap.xml`, `/robots.txt` | `seo.test.ts` (sitemap); `built-site.check.ts` (one site across canonical, sitemap, robots) |
-| Canonical URLs, link previews and structured data (WebSite, ProfilePage) | every page; `/`, `/portfolio/` | `seo.test.ts`; `built-site.check.ts` (every exported page's preview tags; no phone numbers or local paths in `out/`) |
+| Canonical URLs, link previews and structured data (WebSite, ProfilePage) | every page; `/`, `/portfolio/` | `seo.test.ts`; `built-site.check.ts` (every exported page has one valid preview: title, tags, images on the site and in `out/`; no phone numbers or local paths in `out/` text or PDFs) |
 | Project source scrubbing | `npm run portfolio:gather` | `gather-scrub.test.ts`, `featured-projects.test.ts` |
 | Phone layout | any page under 640 px | `screen-alignment.browser.mjs` (CRT only, not run) |
 
