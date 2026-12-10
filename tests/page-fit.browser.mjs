@@ -8,8 +8,10 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
 const problems = [];
 
 try {
-  for (const width of [320, 361, 375, 390, 414, 561, 580, 600, 620, 700]) {
+  for (const width of [320, 361, 375, 390, 414, 561, 580, 600, 620, 641, 660, 680, 700, 720]) {
     const page = await browser.newPage({ viewport: { width, height: 800 } });
+    // Pin golden hour: its time-button label is the widest.
+    await page.addInitScript(() => localStorage.setItem('sean-time-of-day', 'golden'));
     for (const route of ['/portfolio/', '/projects/', '/prototype/']) {
       await page.goto(base + route);
       const r = await page.evaluate(() => {
@@ -24,6 +26,15 @@ try {
       for (const link of r.links) {
         if (!link.shown) problems.push(`${route} ${width}: "${link.text}" is hidden`);
         else if (link.right > r.edge + 0.5) problems.push(`${route} ${width}: "${link.text}" ends at ${Math.round(link.right)}, past the margin at ${Math.round(r.edge)}`);
+      }
+      if (route !== '/prototype/' && width === 720) {
+        // The Play links use the same accent as the featured cards' links, not the page's plain link color.
+        const colors = await page.evaluate(() => {
+          const play = [...document.querySelectorAll('a')].find((a) => a.textContent.startsWith('Play Country Race'));
+          const demo = [...document.querySelectorAll('a')].find((a) => a.textContent.startsWith('Try the demo'));
+          return { play: play && getComputedStyle(play).color, demo: demo && getComputedStyle(demo).color };
+        });
+        if (!colors.play || colors.play !== colors.demo) problems.push(`${route}: Play link color ${colors.play}, featured link color ${colors.demo}`);
       }
       if (route === '/prototype/') {
         const s = await page.evaluate(() => {
@@ -42,5 +53,5 @@ try {
     await page.close();
   }
   assert.deepEqual(problems, []);
-  console.log('PASS: top-bar links fit and show on /portfolio/, /projects/ and /prototype/ from 320 to 700 px; side-work lines up');
+  console.log('PASS: top-bar links fit and show on /portfolio/, /projects/ and /prototype/ from 320 to 720 px (golden hour, the widest time label); side-work lines up');
 } finally { await browser.close(); }

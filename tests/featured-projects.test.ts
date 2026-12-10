@@ -49,7 +49,10 @@ const publicRepos: string[] = JSON.parse(rawPublicRepos);
 function repoOf(href: string) {
   const url = new URL(href);
   if (url.hostname === "github.com") return url.pathname.match(/^\/ScribleSean\/([^/]+)\/?$/i)?.[1]?.toLowerCase();
-  if (url.hostname === "scriblesean.github.io") return url.pathname.split("/")[1]?.toLowerCase() || undefined;
+  if (url.hostname === "scriblesean.github.io" || url.hostname === "arackal.org") return url.pathname.split("/")[1]?.toLowerCase() || undefined;
+  // Sites with their own arackal.org subdomain, by repo.
+  const subdomains: Record<string, string> = { "observatory.arackal.org": "observatory", "cube-type.arackal.org": "cube-type", "cube.arackal.org": "cube-race", "country.arackal.org": "country-race-game" };
+  if (subdomains[url.hostname]) return subdomains[url.hostname];
   return undefined;
 }
 

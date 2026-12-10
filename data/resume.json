@@ -26,7 +26,7 @@
         "Implemented multimodal analysis pipelines combining video, audio, OCR, and language-model outputs.",
         "Added event timelines, clip tagging, semantic search, and cross-recording summaries."
       ],
-      "href": "https://scriblesean.github.io/revisit-studies/review-demo/",
+      "href": "https://arackal.org/revisit-studies/review-demo/",
       "tags": [
         "TypeScript",
         "React",

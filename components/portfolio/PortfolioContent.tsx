@@ -83,7 +83,7 @@ export default function PortfolioContent({ onContact, embedded = false }: Portfo
         </article>
         <article>
           <p className={styles.label}>Freelance</p>
-          <h3><a href="https://scriblesean.github.io/website-repairs/" {...external}>Website repairs ↗</a></h3>
+          <h3><a href="#contact">Website repairs</a></h3>
           <p>Small fixes for existing websites.</p>
         </article>
         <OpenSourceContributions />

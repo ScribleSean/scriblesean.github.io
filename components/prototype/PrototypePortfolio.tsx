@@ -72,13 +72,13 @@ export default function PrototypePortfolio({ embedded = false, onContact, onPhot
     <section id="work" className={styles.section}>
       <div className={styles.sectionTitle}><div><span className={styles.eyebrow}>01 / IN PROGRESS</span><h2>On my desk.</h2></div><p>Things I’m building<br />and figuring out.</p></div>
       <div className={styles.widgets}>
-        <article className={`${styles.widget} ${styles.observatory}`}><div className={styles.widgetMeta}><span>MENU BAR APP</span><span>Open source ↗</span></div><h3><em>Observatory</em></h3><p>Shows which sessions used my AI limits and when each limit runs out. Runs on my own computer.</p><a href="https://scriblesean.github.io/observatory/" target="_blank" rel="noreferrer" className={styles.screenLink}><Image src="/scene/observatory-demo.jpg" alt="Observatory with fictional sample data" width={1280} height={720} /><span>Explore the synthetic demo ↗</span></a></article>
+        <article className={`${styles.widget} ${styles.observatory}`}><div className={styles.widgetMeta}><span>MENU BAR APP</span><span>Open source ↗</span></div><h3><em>Observatory</em></h3><p>Shows which sessions used my AI limits and when each limit runs out. Runs on my own computer.</p><a href="https://observatory.arackal.org/" target="_blank" rel="noreferrer" className={styles.screenLink}><Image src="/scene/observatory-demo.jpg" alt="Observatory with fictional sample data" width={1280} height={720} /><span>Explore the synthetic demo ↗</span></a></article>
         <article className={`${styles.widget} ${styles.play}`}><div className={styles.widgetMeta}><span>PERSONAL WEBSITE</span><span>Live ↗</span></div><h3>A desktop.<br /><em>A whole portfolio.</em></h3><p>A GameCube, a CRT, and a desktop you can explore.</p><a href="/prototype/computer/" className={styles.sceneLink}><Image src="/scene/interactive-scene.jpg" alt="Interactive portfolio computer scene" width={1280} height={720} /><span>Step inside</span></a></article>
         <article className={`${styles.widget} ${styles.repair}`}><div className={styles.widgetMeta}><span>EARLY EXPLORATION</span><span>Paused</span></div><h3>Repurposing an iPad</h3><p>Exploring how to turn an old iPad into a dedicated computing device with a custom interface. This project is currently paused.</p></article>
         {/* Freelance and open-source work fill the cell beside the iPad card, with one label style. */}
         <div className={styles.sideWork}>
           <article className={styles.freelanceNote}>
-            <p>Freelance</p><h3><a href="https://scriblesean.github.io/website-repairs/" target="_blank" rel="noreferrer">Website repairs ↗</a></h3><p>Small fixes for existing websites.</p>
+            <p>Freelance</p><h3><a href="#contact">Website repairs</a></h3><p>Small fixes for existing websites.</p>
           </article>
           <OpenSourceContributions />
         </div>

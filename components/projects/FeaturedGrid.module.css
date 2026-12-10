@@ -16,7 +16,7 @@
 .meta { display: grid; grid-template-rows: auto 22px; align-content: start; gap: 6px; margin: 6px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 .meta > span:first-child { min-height: 1.5em; }
 .links { position: relative; z-index: 1; display: flex; gap: 18px; }
-.links a { padding-block: 8px; margin-block: -8px; color: var(--accent); font-size: 14px; font-weight: 550; }
+.card .links a { padding-block: 8px; margin-block: -8px; color: var(--accent); font-size: 14px; font-weight: 550; }
 .links a:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* The teaser is a quiet line under the grid, not a card: it has one sentence to say. */
 .teaser { grid-column: 1 / -1; background: transparent; box-shadow: none; border-radius: 0; border-top: 1px dashed var(--line-strong); }
@@ -28,7 +28,8 @@
 
 /* Just for fun: a small heading and the same cards, under the featured ones. */
 .fun { margin-top: clamp(36px, 6cqw, 56px); }
-.play { justify-self: start; color: var(--accent); font-size: 14px; font-weight: 550; }
+/* .card a.play outranks the pages' own link color (.portfolio a, .page a). */
+.card a.play { justify-self: start; color: var(--accent); font-size: 14px; font-weight: 550; }
 .card:hover .play, .play:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .stat { margin: -2px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .fun .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

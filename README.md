@@ -2,9 +2,9 @@
 
 A personal portfolio built around a 3D GameCube and CRT. Enter the screen to explore a desktop with project files, a browser, and a messaging app.
 
-**[Explore the interactive site](https://scriblesean.github.io/)** · **[Read the portfolio](https://scriblesean.github.io/portfolio/)** · **[Download my resume](https://scriblesean.github.io/resume/sean-arackal-resume.pdf)**
+**[Explore the interactive site](https://arackal.org/)** · **[Read the portfolio](https://arackal.org/portfolio/)** · **[Download my resume](https://arackal.org/resume/sean-arackal-resume.pdf)**
 
-[![Live 3D portfolio with a CRT, green GameCube, purple controller, and Fox figurine](public/scene/interactive-scene.jpg)](https://scriblesean.github.io/)
+[![Live 3D portfolio with a CRT, green GameCube, purple controller, and Fox figurine](public/scene/interactive-scene.jpg)](https://arackal.org/)
 
 *Screenshot of the running site, September 2026.*
 
