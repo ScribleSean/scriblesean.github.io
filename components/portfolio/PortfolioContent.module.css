@@ -97,12 +97,20 @@
   .period { margin: 0; }
   .profiles { margin-left: 4px; }
 }
-/* The top bar wraps below 720 px (golden hour's label is the widest): name and time on one row, the five links on the next. */
-@container portfolio (max-width: 720px) {
+/* The top bar wraps below 640 px: name and time on one row, the five links on the next. */
+@container portfolio (max-width: 640px) {
   .headerInner { flex-wrap: wrap; gap: 0 16px; padding-block: 10px 2px; }
   .navigation { order: 3; width: 100%; justify-content: space-between; gap: 6px; }
   .time { order: 2; margin-left: auto; }
   .portfolio [id] { scroll-margin-top: 104px; }
+}
+/* The standalone page also has the time button and the 3D-site link, and golden hour's label is the widest, so it wraps below 720 px.
+   The copy inside the 3D desktop (.ledger-light) has neither and keeps one row down to 640 px. */
+@container portfolio (max-width: 720px) {
+  .portfolio:not(:global(.ledger-light)) .headerInner { flex-wrap: wrap; gap: 0 16px; padding-block: 10px 2px; }
+  .portfolio:not(:global(.ledger-light)) .navigation { order: 3; width: 100%; justify-content: space-between; gap: 6px; }
+  .portfolio:not(:global(.ledger-light)) .time { order: 2; margin-left: auto; }
+  .portfolio:not(:global(.ledger-light)) [id] { scroll-margin-top: 104px; }
 }
 @container portfolio (max-width: 560px) {
   .bio { font-size: 16px; }

@@ -8,7 +8,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
 const problems = [];
 
 try {
-  for (const width of [320, 361, 375, 390, 414, 561, 580, 600, 620, 641, 660, 680, 700, 720]) {
+  for (const width of [320, 361, 375, 390, 414, 561, 580, 600, 620, 641, 660, 680, 700, 720, 721, 760]) {
     const page = await browser.newPage({ viewport: { width, height: 800 } });
     // Pin golden hour: its time-button label is the widest.
     await page.addInitScript(() => localStorage.setItem('sean-time-of-day', 'golden'));
@@ -32,9 +32,10 @@ try {
         const colors = await page.evaluate(() => {
           const play = [...document.querySelectorAll('a')].find((a) => a.textContent.startsWith('Play Country Race'));
           const demo = [...document.querySelectorAll('a')].find((a) => a.textContent.startsWith('Try the demo'));
-          return { play: play && getComputedStyle(play).color, demo: demo && getComputedStyle(demo).color };
+          const plain = document.querySelector('header a');
+          return { play: play && getComputedStyle(play).color, demo: demo && getComputedStyle(demo).color, plain: getComputedStyle(plain).color };
         });
-        if (!colors.play || colors.play !== colors.demo) problems.push(`${route}: Play link color ${colors.play}, featured link color ${colors.demo}`);
+        if (!colors.play || colors.play !== colors.demo || colors.play === colors.plain) problems.push(`${route}: Play link color ${colors.play}, featured link ${colors.demo}, plain link ${colors.plain}`);
       }
       if (route === '/prototype/') {
         const s = await page.evaluate(() => {
@@ -53,5 +54,5 @@ try {
     await page.close();
   }
   assert.deepEqual(problems, []);
-  console.log('PASS: top-bar links fit and show on /portfolio/, /projects/ and /prototype/ from 320 to 720 px (golden hour, the widest time label); side-work lines up');
+  console.log('PASS: top-bar links fit and show on /portfolio/, /projects/ and /prototype/ from 320 to 760 px (golden hour, the widest time label); side-work lines up');
 } finally { await browser.close(); }
