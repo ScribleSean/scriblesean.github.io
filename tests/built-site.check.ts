@@ -68,7 +68,7 @@ test("every exported page carries one full, valid link preview", () => {
     }
     // A subpage that shows the home page's title or description is inheriting the layout's tags.
     if (route !== "/") {
-      for (const key of ["og:title", "og:description", "twitter:title"]) {
+      for (const key of ["description", "og:title", "og:description", "twitter:title", "twitter:description"]) {
         if (value[key] && value[key] === metas(home, key)[0]) problems.push(`${route}: ${key} is the home page's`);
       }
     }
@@ -91,6 +91,8 @@ test("exported text and PDFs hold no phone numbers or local paths", () => {
   const problems: string[] = [];
   for (const file of files.filter((f) => /\.(html|js|css|txt|xml|json|pdf)$/.test(f))) {
     const text = file.endsWith(".pdf") ? pdfText(readFileSync(path.join(out, file))) : read(file);
+    // pdfText returns "" for a PDF it can't read, which would pass unscanned.
+    if (file.endsWith(".pdf") && !text.includes("Sean Arackal")) problems.push(`${file}: no readable text, so it can't be scanned`);
     const phones = (text.match(PHONE) ?? []).filter((n) => !/555\D?01\d\d$/.test(n));
     if (phones.length) problems.push(`${file}: phone number ${phones[0]}`);
     const local = text.match(/\/Users\/[A-Za-z][^/\s"'`]*\/|\/home\/[a-z][^/\s"'`]*\/|~\/Developer\b/);
