@@ -1,0 +1,44 @@
+{
+  "$comment": "Playful projects: a real screenshot and one line each. Swap an image when its game's look changes (Country Race's next release brings a new look).",
+  "projects": [
+    {
+      "slug": "country-race",
+      "name": "Country Race",
+      "line": "Name every country before the clock runs out, alone or racing up to five friends.",
+      "kind": "Browser game · multiplayer",
+      "href": "https://arackal.org/country-race-game/",
+      "image": {
+        "src": "/projects/fun/country-race.jpg",
+        "width": 1280,
+        "height": 720,
+        "alt": "Country Race's start screen: a world map beside Play solo and Race a friend, with time limits and player colors."
+      }
+    },
+    {
+      "slug": "cube-race",
+      "name": "Cube race",
+      "line": "A live 1v1 Rubik's cube race: same scramble, separate timers, first to three rounds.",
+      "kind": "Browser game · 1v1",
+      "href": "https://cube.arackal.org/",
+      "image": {
+        "src": "/projects/fun/cube-race.jpg",
+        "width": 1280,
+        "height": 720,
+        "alt": "A cube race round: two players' score, the scramble with its unfolded cube, and the timer at 0.00."
+      }
+    },
+    {
+      "slug": "cs2-fog-model",
+      "name": "CS2 fog model",
+      "line": "Guesses where hidden enemies are in Counter-Strike 2 from one player's point of view.",
+      "kind": "Research · public CS2 demos",
+      "stat": "About 10% closer than assuming they stay where last seen (median miss 507 vs 566 units, 47 held-out matches). Early results.",
+      "image": {
+        "src": "/projects/fun/fps-model.jpg",
+        "width": 1280,
+        "height": 720,
+        "alt": "Bar chart of median miss in CS2 units, lower is better. Where enemies are now: model 507, still where last seen 566, map base rates 782. Five seconds ahead: 721, 809 and 894."
+      }
+    }
+  ]
+}

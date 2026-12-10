@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import FeaturedGrid from "@/components/projects/FeaturedGrid";
+import FunGrid from "@/components/projects/FunGrid";
 import { ProjectsShell } from "@/components/projects/ProjectPage";
 import styles from "@/components/projects/ProjectPage.module.css";
 import { featured } from "@/data/featured-projects";
@@ -20,6 +21,7 @@ export default function ProjectsPage() {
         </section>
         <div className={`${styles.wrap} ${styles.overviewGrid}`}>
           <FeaturedGrid headingLevel={2} />
+          <FunGrid headingLevel={2} />
         </div>
       </main>
     </ProjectsShell>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { contact, education, projects, resumeExperience } from "@/data/resume";
 import OpenSourceContributions from "@/components/contributions/OpenSourceContributions";
 import FeaturedGrid from "@/components/projects/FeaturedGrid";
+import FunGrid from "@/components/projects/FunGrid";
 import TimeToggle from "@/components/TimeToggle";
 import AssembleName from "@/components/AssembleName";
 import styles from "./PortfolioContent.module.css";
@@ -73,6 +74,7 @@ export default function PortfolioContent({ onContact, embedded = false }: Portfo
     <section className={`${styles.section} ${styles.wrap}`} id="work" aria-labelledby="work-heading">
       <h2 id="work-heading" className={styles.sectionTitle}>Projects</h2>
       <FeaturedGrid newTab={embedded} teasers={false} />
+      <FunGrid />
       <div className={styles.also}>
         <article>
           <p className={styles.label}>This site</p>
