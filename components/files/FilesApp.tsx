@@ -1,10 +1,21 @@
 "use client";
 
-import { projects } from "@/data/resume";
-import { useState } from "react";
+import { projects as earlierProjects } from "@/data/resume";
+import { featuredProjects, projectHref } from "@/data/featured-projects";
+import { funProjects } from "@/data/fun-projects";
+import { Fragment, useState } from "react";
 import styles from "./FilesApp.module.css";
 
 type Location = "home" | "projects" | "resume";
+
+// One folder per project: what Sean is building now first (the same order as the Projects page), then earlier coursework.
+// Files lives inside the 3D desktop, so every link opens a new tab rather than leaving the desk.
+type FileProject = { name: string; group: "Current" | "Just for fun" | "Earlier"; kicker: string; summary: string; outcomes: string[]; tags: string[]; href?: string; linkLabel: string };
+const projects: FileProject[] = [
+  ...featuredProjects.filter((p) => !p.teaser).map((p): FileProject => ({ name: p.name, group: "Current", kicker: [p.kind, p.status].filter(Boolean).join(" · "), summary: p.tagline ?? p.summary, outcomes: [], tags: [], href: projectHref(p.slug), linkLabel: "Project page" })),
+  ...funProjects.map((p): FileProject => ({ name: p.name, group: "Just for fun", kicker: p.kind, summary: p.stat ? `${p.line} ${p.stat}` : p.line, outcomes: [], tags: [], href: p.href, linkLabel: p.href ? `Play ${p.name}` : "Results page is private for now" })),
+  ...earlierProjects.map((p): FileProject => ({ name: p.name, group: "Earlier", kicker: `${p.role} · ${p.period} · ${p.location}`, summary: p.summary, outcomes: p.outcomes, tags: p.tags, href: p.href, linkLabel: p.linkLabel })),
+];
 
 export default function FilesApp() {
   const [location, setLocation] = useState<Location>("projects");
@@ -77,7 +88,7 @@ function ProjectsView({
   project,
   onSelect,
 }: {
-  project: (typeof projects)[number];
+  project: FileProject;
   onSelect: (name: string) => void;
 }) {
   return (
@@ -88,19 +99,22 @@ function ProjectsView({
       </div>
       <div className={styles.projectSplit}>
         <div className={styles.projectRows} role="list" aria-label="Project folders">
-          {projects.map((item) => {
+          {projects.map((item, index) => {
             const isSelected = item.name === project.name;
+            const firstOfGroup = projects[index - 1]?.group !== item.group;
             return (
+              <Fragment key={item.name}>
+              {firstOfGroup && <p className={styles.groupLabel}>{item.group}</p>}
               <button
                 type="button"
-                key={item.name}
                 className={isSelected ? styles.selectedRow : undefined}
                 onClick={() => onSelect(item.name)}
                 aria-current={isSelected ? "true" : undefined}
               >
                 <span className={styles.folderIcon} aria-hidden="true">▰</span>
-                <span><strong>{item.name}</strong><small>{item.role} · {item.period}</small></span>
+                <span><strong>{item.name}</strong><small>{item.kicker}</small></span>
               </button>
+              </Fragment>
             );
           })}
         </div>
@@ -110,15 +124,14 @@ function ProjectsView({
   );
 }
 
-function ProjectDetail({ project }: { project: (typeof projects)[number] }) {
+function ProjectDetail({ project }: { project: FileProject }) {
   return (
     <article className={styles.projectDetail} aria-live="polite">
-      <p className={styles.kicker}>{project.role} · {project.period} · {project.location}</p>
+      <p className={styles.kicker}>{project.kicker}</p>
       <h2>{project.name}</h2>
       <p className={styles.summary}>{project.summary}</p>
-      <h3>Highlights</h3>
-      <ul>{project.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}</ul>
-      <div className={styles.tags}>{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+      {project.outcomes.length > 0 && <><h3>Highlights</h3><ul>{project.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}</ul></>}
+      {project.tags.length > 0 && <div className={styles.tags}>{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>}
       {project.href ? <a className={styles.openLink} href={project.href} target="_blank" rel="noreferrer">{project.linkLabel} ↗</a> : <p>{project.linkLabel}</p>}
     </article>
   );

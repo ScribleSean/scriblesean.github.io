@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { Component, useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { initialSceneState, sceneReducer, shouldPlayGame } from "@/lib/scene-state";
@@ -232,6 +233,7 @@ export default function ExperienceRoot({ prototype = false }: { prototype?: bool
     {!state.mobileOpen && <div className={styles.bottom}>
       {!degraded && state.camera === "room" && <button type="button" className={styles.entryButton} onClick={approach}>Go to the desk</button>}
       {state.camera !== "entered" && <footer className={styles.footer}>
+        <Link href="/projects/">Projects</Link>
         <a href={prototype ? "/prototype/" : "/portfolio/"}>Portfolio</a>
         <a href="/resume/sean-arackal-resume.pdf" target="_blank" rel="noreferrer">Résumé</a>
         <button type="button" onClick={() => enter(true)}>Contact</button>

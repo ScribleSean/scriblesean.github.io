@@ -1,65 +1,8 @@
 {
   "checkedThrough": "2026-11-21",
   "heading": "Things I'm building",
-  "intro": "Beeline is my Mac launcher. Observatory tracks my AI limits. Career Bridge asks workers how they use AI, and cube·type is a typing game on a Rubik's cube.",
+  "intro": "Observatory tracks my AI limits. Beeline is my Mac launcher. Career Bridge asks workers how they use AI, and cube·type is a typing game on a Rubik's cube.",
   "projects": [
-    {
-      "slug": "beeline",
-      "name": "Beeline",
-      "verb": "Do",
-      "kind": "Mac app",
-      "status": "In progress",
-      "tagline": "A Mac launcher. I type or talk, and a small bee shows where it will act.",
-      "summary": "With nothing typed, ⌘Space shows what's waiting on me, my running agents, my devices and what's playing.",
-      "icon": "/projects/beeline/icon.png",
-      "card": "/projects/beeline/card.jpg",
-      "film": {
-        "src": "/projects/beeline/beeline.mp4",
-        "loop": "/projects/beeline/beeline-loop.mp4",
-        "poster": "/projects/beeline/beeline.jpg",
-        "width": 1920,
-        "height": 1080,
-        "label": "Close view of Beeline's desk on warm paper, panning from two waiting questions to the running sessions and the week's usage, then back. All data is fictional.",
-        "sound": false
-      },
-      "sections": [
-        {
-          "title": "Type or talk",
-          "body": [
-            "It opens apps, settings and windows, runs menu commands, does sums, and controls my headphones. Hold ⌘Space and talk. Speech is recognized on the Mac."
-          ]
-        },
-        {
-          "title": "The bee",
-          "body": [
-            "A bee flies to anything before Beeline presses it. Escape stops it."
-          ]
-        },
-        {
-          "title": "Plans",
-          "body": [
-            "Bigger requests become a plan from Claude. Nothing runs until I approve it."
-          ]
-        }
-      ],
-      "highlights": [
-        "Anything that can't be undone needs Return twice",
-        "Undo for toggles, window moves and file moves"
-      ],
-      "connects": [
-        {
-          "slug": "observatory",
-          "text": "Its desk shows Observatory's forecast for the week."
-        }
-      ],
-      "stack": [
-        "Swift",
-        "AppKit",
-        "Speech",
-        "Foundation Models",
-        "Accessibility API"
-      ]
-    },
     {
       "slug": "observatory",
       "name": "Observatory",
@@ -104,6 +47,14 @@
           "title": "Only watching",
           "body": [
             "No account, no telemetry, and nothing calls a model. It doesn't start, stop or answer an agent."
+          ]
+        },
+        {
+          "title": "How it works",
+          "body": [
+            "Every five minutes a collector reads the logs Claude Code and Codex already keep, plus each limit's percent left, and stores only counts. It remembers each file's size, time and inode, so a growing log is read from where it stopped.",
+            "The hard part is the forecast. Pace blends the last hour with the average since the window opened, so a burst fades over about two hours. Replayed over recorded weeks, this usually missed less than a straight line.",
+            "The tradeoff: a new window shows no forecast until a tenth of it has passed, since early run-out claims for the weekly limit came true about a third of the time."
           ]
         }
       ],
@@ -157,6 +108,71 @@
       "galleryNote": "Both screenshots use fictional data."
     },
     {
+      "slug": "beeline",
+      "name": "Beeline",
+      "verb": "Do",
+      "kind": "Mac app",
+      "status": "In progress",
+      "tagline": "A Mac launcher. I type or talk, and a small bee shows where it will act.",
+      "summary": "With nothing typed, ⌘Space shows what's waiting on me, my running agents, my devices and what's playing.",
+      "icon": "/projects/beeline/icon.png",
+      "card": "/projects/beeline/card.jpg",
+      "film": {
+        "src": "/projects/beeline/beeline.mp4",
+        "loop": "/projects/beeline/beeline-loop.mp4",
+        "poster": "/projects/beeline/beeline.jpg",
+        "width": 1920,
+        "height": 1080,
+        "label": "Close view of Beeline's desk on warm paper, panning from two waiting questions to the running sessions and the week's usage, then back. All data is fictional.",
+        "sound": false
+      },
+      "sections": [
+        {
+          "title": "Type or talk",
+          "body": [
+            "It opens apps, settings and windows, runs menu commands, does sums, and controls my headphones. Hold ⌘Space and talk. Speech is recognized on the Mac."
+          ]
+        },
+        {
+          "title": "The bee",
+          "body": [
+            "A bee flies to anything before Beeline presses it. Escape stops it."
+          ]
+        },
+        {
+          "title": "Plans",
+          "body": [
+            "Bigger requests become a plan from Claude. Nothing runs until I approve it."
+          ]
+        },
+        {
+          "title": "How it works",
+          "body": [
+            "Beeline reads the front app's menus, buttons and windows through the macOS Accessibility API and ranks them, with apps, settings and tabs, against what I type. Matching and speech recognition run on the Mac.",
+            "Before pressing anything, a bee flies to the target and says what it will do. When it lands, Beeline checks the target again and presses nothing if the window changed.",
+            "For a plan, the model gets numbered options built from what's on the Mac and replies only with option numbers. It has no tools, so it can't do anything Beeline didn't already list."
+          ]
+        }
+      ],
+      "highlights": [
+        "Anything that can't be undone needs Return twice",
+        "Undo for toggles, window moves and file moves"
+      ],
+      "connects": [
+        {
+          "slug": "observatory",
+          "text": "Its desk shows Observatory's forecast for the week."
+        }
+      ],
+      "stack": [
+        "Swift",
+        "AppKit",
+        "Speech",
+        "Foundation Models",
+        "Accessibility API"
+      ]
+    },
+    {
       "slug": "career-bridge",
       "name": "Career Bridge",
       "verb": "Ask",
@@ -191,6 +207,14 @@
           "title": "Status",
           "body": [
             "A working prototype. The demo's results are sample data. Not affiliated with MassHire, Lightcast or the Commonwealth of Massachusetts."
+          ]
+        },
+        {
+          "title": "How it works",
+          "body": [
+            "A Python pipeline joins BLS wages and job counts, O*NET skills and the Anthropic Economic Index on occupation codes, collapsing codes first so no job is counted twice. The site reads the result as static JSON.",
+            "Licensed Lightcast figures come in only as an optional overlay, and the site build fails if any would ship. Similar jobs need O*NET skill vectors with a cosine similarity of 0.70 or more and equal or higher pay.",
+            "Survey totals are worked out in the browser, and a group under 10 responses shows no numbers. Small regions lose detail in exchange for privacy."
           ]
         }
       ],
@@ -277,11 +301,19 @@
           "body": [
             "The picker favors short words that switch hands. Turns that cancel out count against finesse."
           ]
+        },
+        {
+          "title": "How it works",
+          "body": [
+            "The cube is 54 stickers, each with a position, an outward normal and a color. A move turns one layer's stickers a quarter turn, and stage checks compare each sticker with its face's center, so they work in any orientation.",
+            "Words are scored for switching hands, avoiding same-finger pairs and balancing hands, then drawn at random weighted by score. The best word doesn't always win, which trades some speed for variety.",
+            "No word on screen starts another, so a turn fires on the last letter. For the last layer, a planner tries each algorithm with every U turn around it and keeps the shortest."
+          ]
         }
       ],
       "highlights": [
         "Best time, averages and splits, saved in the browser",
-        "Eight camera views and four themes"
+        "Eight camera views and six themes"
       ],
       "stack": [
         "JavaScript",
