@@ -25,6 +25,13 @@ test('absolute portfolio addresses reuse the built-in page', () => {
   assert.equal(resolveBrowserAddress('https://scriblesean.github.io/'), 'https://scriblesean.github.io/');
 });
 
+test('the arackal.org portfolio address reuses the built-in page too', () => {
+  for (const value of ['https://arackal.org/portfolio/', 'arackal.org/portfolio', 'arackal.org/portfolio/', 'https://www.arackal.org/portfolio']) {
+    assert.equal(resolveBrowserAddress(value), '/portfolio/');
+  }
+  assert.equal(resolveBrowserAddress('https://arackal.org/projects/'), 'https://arackal.org/projects/');
+});
+
 test('an incomplete address gets a readable message, not the raw URL error', () => {
   assert.throws(() => resolveBrowserAddress('https://'), /complete website address/);
 });

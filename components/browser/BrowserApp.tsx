@@ -7,11 +7,11 @@ import styles from "./BrowserApp.module.css";
 export default function BrowserApp({ portfolio }: { portfolio: ReactNode }) {
   const [history, setHistory] = useState([PORTFOLIO_HOME]);
   const [index, setIndex] = useState(0);
-  const [address, setAddress] = useState("scriblesean.github.io/portfolio/");
+  const [address, setAddress] = useState("arackal.org/portfolio/");
   const [reload, setReload] = useState(0);
   const [error, setError] = useState("");
   const url = history[index];
-  function display(value: string) { return value === PORTFOLIO_HOME ? "scriblesean.github.io/portfolio/" : value; }
+  function display(value: string) { return value === PORTFOLIO_HOME ? "arackal.org/portfolio/" : value; }
   function navigate(value: string) {
     try {
       const next = resolveBrowserAddress(value);

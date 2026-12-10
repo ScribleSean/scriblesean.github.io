@@ -8,7 +8,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
 const problems = [];
 
 try {
-  for (const width of [320, 361, 375, 390, 414, 600]) {
+  for (const width of [320, 361, 375, 390, 414, 561, 580, 600, 620, 700]) {
     const page = await browser.newPage({ viewport: { width, height: 800 } });
     for (const route of ['/portfolio/', '/projects/', '/prototype/']) {
       await page.goto(base + route);
@@ -17,7 +17,7 @@ try {
         const inner = header.querySelector('nav')?.parentElement ?? header;
         const cs = getComputedStyle(inner);
         const edge = inner.getBoundingClientRect().right - parseFloat(cs.paddingRight);
-        const links = [...header.querySelectorAll('a')].map((a) => ({ text: a.textContent.trim(), right: a.getBoundingClientRect().right, shown: a.getClientRects().length > 0 }));
+        const links = [...header.querySelectorAll('a, button')].map((a) => ({ text: a.textContent.trim(), right: a.getBoundingClientRect().right, shown: a.getClientRects().length > 0 }));
         return { edge, links, scroll: document.documentElement.scrollWidth, width: document.documentElement.clientWidth };
       });
       if (r.scroll > r.width) problems.push(`${route} ${width}: page scrolls sideways (${r.scroll} > ${r.width})`);
@@ -32,8 +32,9 @@ try {
           const cardLabel = card.firstElementChild.firstElementChild;
           const sideLabel = side.querySelector('article > :first-child');
           return { cardTop: cardLabel.getBoundingClientRect().top - card.getBoundingClientRect().top, sideTop: sideLabel.getBoundingClientRect().top - side.getBoundingClientRect().top,
-            cardSize: getComputedStyle(cardLabel).fontSize, sideSize: getComputedStyle(sideLabel).fontSize, stacked: side.getBoundingClientRect().top >= card.getBoundingClientRect().bottom };
+            cardLeft: cardLabel.getBoundingClientRect().left, sideLeft: sideLabel.getBoundingClientRect().left, cardSize: getComputedStyle(cardLabel).fontSize, sideSize: getComputedStyle(sideLabel).fontSize, stacked: side.getBoundingClientRect().top >= card.getBoundingClientRect().bottom };
         });
+        if (s.stacked && Math.abs(s.cardLeft - s.sideLeft) > 1.5) problems.push(`/prototype/ ${width}: side-work label starts at ${Math.round(s.sideLeft)}px, the card's at ${Math.round(s.cardLeft)}px`);
         if (!s.stacked && Math.abs(s.cardTop - s.sideTop) > 1.5) problems.push(`/prototype/ ${width}: side-work label sits ${Math.round(s.sideTop)}px down, the card's at ${Math.round(s.cardTop)}px`);
         if (s.cardSize !== s.sideSize) problems.push(`/prototype/ ${width}: side-work label ${s.sideSize}, card label ${s.cardSize}`);
       }
@@ -41,5 +42,5 @@ try {
     await page.close();
   }
   assert.deepEqual(problems, []);
-  console.log('PASS: top-bar links fit and show on /portfolio/, /projects/ and /prototype/ from 320 to 600 px; side-work lines up');
+  console.log('PASS: top-bar links fit and show on /portfolio/, /projects/ and /prototype/ from 320 to 700 px; side-work lines up');
 } finally { await browser.close(); }

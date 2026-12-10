@@ -38,7 +38,7 @@ export function ProjectsShell({ children }: { children: React.ReactNode }) {
       {children}
       <footer className={`${styles.footer} ${styles.wrap}`}>
         <span>Updated {updated}</span>
-        <Link href="/portfolio/#contact">Get in touch ↗</Link>
+        <Link href="/portfolio/#contact">Get in touch</Link>
       </footer>
     </div>
   );

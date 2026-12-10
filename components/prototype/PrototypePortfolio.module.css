@@ -939,4 +939,4 @@
 /* The side-work labels line up with the iPad card's label wherever the card's padding changes (after the base .sideWork rules, so they win). */
 .embedded .sideWork { padding-top: 20px; }
 @media (max-width: 760px) { .sideWork { padding-top: 20px; } .sideWork > article > :first-child { font-size: 8px; } }
-@media (max-width: 520px) { .sideWork { padding-inline: 18px; } .sideWork > article > :first-child { font-size: 9px; } }
+@media (max-width: 520px) { .sideWork { padding-inline: 21px; } .sideWork > article > :first-child { font-size: 9px; } }

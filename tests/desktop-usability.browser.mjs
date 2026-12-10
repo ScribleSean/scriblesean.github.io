@@ -55,7 +55,7 @@ try {
   await page.getByRole('heading', { name: 'Continue in a new tab' }).waitFor();
   await page.getByRole('button', { name: 'Back to portfolio', exact: true }).click();
   await heading.waitFor();
-  await address.fill('https://scriblesean.github.io/portfolio/');
+  await address.fill('https://arackal.org/portfolio/');
   await address.press('Enter');
   await heading.waitFor();
   await page.getByRole('button', { name: 'Reload page', exact: true }).click();

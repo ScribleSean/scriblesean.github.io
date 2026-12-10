@@ -97,11 +97,14 @@
   .period { margin: 0; }
   .profiles { margin-left: 4px; }
 }
-@container portfolio (max-width: 560px) {
+/* The top bar wraps below 640 px: name and time on one row, the five links on the next. */
+@container portfolio (max-width: 640px) {
   .headerInner { flex-wrap: wrap; gap: 0 16px; padding-block: 10px 2px; }
-  .navigation { order: 3; width: 100%; justify-content: space-between; }
+  .navigation { order: 3; width: 100%; justify-content: space-between; gap: 6px; }
   .time { order: 2; margin-left: auto; }
   .portfolio [id] { scroll-margin-top: 104px; }
+}
+@container portfolio (max-width: 560px) {
   .bio { font-size: 16px; }
   .actions > .primary, .actions > .secondary { flex: 1 1 0; }
   .profiles { width: 100%; margin: 4px 0 0; }
@@ -111,9 +114,7 @@
   /* Inside the 3D desktop the message button takes its own row; the two profile links share the next. */
   .contactActions > .primary { flex-basis: 100%; }
 }
-/* Five links share one row on the smallest phones. */
-/* Five links share one row on phones; space-between spreads them, so the gap only sets the minimum. */
-@container portfolio (max-width: 560px) { .navigation { gap: 6px; } }
+/* Five links share one row on phones; smaller type keeps them inside the margin. */
 @container portfolio (max-width: 420px) { .navigation { font-size: 13px; } }
 @container portfolio (max-width: 360px) { .navigation { font-size: 12px; } .contactActions > * { padding-inline: 12px; } }
 @media (prefers-reduced-motion: reduce) { .portfolio * { transition: none !important; } }
