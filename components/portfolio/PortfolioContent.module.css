@@ -41,7 +41,7 @@
 .section { padding-block: clamp(44px, 6.5cqw, 72px); border-top: 1px solid var(--line); }
 .sectionTitle { margin: 0 0 24px; font-family: var(--serif); font-size: clamp(32px, 4cqw, 42px); font-weight: 400; letter-spacing: -.01em; line-height: 1.05; }
 
-.also { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px 32px; margin-top: 20px; padding: 22px 24px; border-radius: var(--radius); background: var(--surface); }
+.also { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px 32px; margin-top: clamp(36px, 6cqw, 56px); padding: 22px 24px; border-radius: var(--radius); background: var(--surface); }
 .also h3 { margin: 0; font-size: 16px; font-weight: 600; }
 .also h3 a:hover { color: var(--accent); }
 .also article > p:last-child { margin: 4px 0 0; color: var(--body); font-size: 14px; line-height: 1.55; }

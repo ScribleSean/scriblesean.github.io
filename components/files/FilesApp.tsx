@@ -3,17 +3,18 @@
 import { projects as earlierProjects } from "@/data/resume";
 import { featuredProjects, projectHref } from "@/data/featured-projects";
 import { funProjects } from "@/data/fun-projects";
-import { Fragment, useState } from "react";
+import { useState } from "react";
 import styles from "./FilesApp.module.css";
 
 type Location = "home" | "projects" | "resume";
 
 // One folder per project: what Sean is building now first (the same order as the Projects page), then earlier coursework.
 // Files lives inside the 3D desktop, so every link opens a new tab rather than leaving the desk.
-type FileProject = { name: string; group: "Current" | "Just for fun" | "Earlier"; kicker: string; summary: string; outcomes: string[]; tags: string[]; href?: string; linkLabel: string };
+const GROUPS = ["Current", "Just for fun", "Earlier"] as const;
+type FileProject = { name: string; group: (typeof GROUPS)[number]; kicker: string; summary: string; outcomes: string[]; tags: string[]; href?: string; linkLabel: string };
 const projects: FileProject[] = [
   ...featuredProjects.filter((p) => !p.teaser).map((p): FileProject => ({ name: p.name, group: "Current", kicker: [p.kind, p.status].filter(Boolean).join(" · "), summary: p.tagline ?? p.summary, outcomes: [], tags: [], href: projectHref(p.slug), linkLabel: "Project page" })),
-  ...funProjects.map((p): FileProject => ({ name: p.name, group: "Just for fun", kicker: p.kind, summary: p.stat ? `${p.line} ${p.stat}` : p.line, outcomes: [], tags: [], href: p.href, linkLabel: p.href ? `Play ${p.name}` : "Results page is private for now" })),
+  ...funProjects.map((p): FileProject => ({ name: p.name, group: "Just for fun", kicker: p.kind, summary: p.stat ? `${p.line} ${p.stat}` : p.line, outcomes: [], tags: [], href: p.href, linkLabel: p.href ? `Play ${p.name}` : "" })),
   ...earlierProjects.map((p): FileProject => ({ name: p.name, group: "Earlier", kicker: `${p.role} · ${p.period} · ${p.location}`, summary: p.summary, outcomes: p.outcomes, tags: p.tags, href: p.href, linkLabel: p.linkLabel })),
 ];
 
@@ -98,25 +99,27 @@ function ProjectsView({
         <h1 id="projects-heading">Selected work</h1>
       </div>
       <div className={styles.projectSplit}>
-        <div className={styles.projectRows} role="list" aria-label="Project folders">
-          {projects.map((item, index) => {
-            const isSelected = item.name === project.name;
-            const firstOfGroup = projects[index - 1]?.group !== item.group;
-            return (
-              <Fragment key={item.name}>
-              {firstOfGroup && <p className={styles.groupLabel}>{item.group}</p>}
-              <button
-                type="button"
-                className={isSelected ? styles.selectedRow : undefined}
-                onClick={() => onSelect(item.name)}
-                aria-current={isSelected ? "true" : undefined}
-              >
-                <span className={styles.folderIcon} aria-hidden="true">▰</span>
-                <span><strong>{item.name}</strong><small>{item.kicker}</small></span>
-              </button>
-              </Fragment>
-            );
-          })}
+        <div className={styles.projectRows} aria-label="Project folders">
+          {GROUPS.map((group) => (
+            <div key={group} role="group" aria-labelledby={`files-group-${group.replace(/\W+/g, "-")}`}>
+              <p id={`files-group-${group.replace(/\W+/g, "-")}`} className={styles.groupLabel}>{group}</p>
+              {projects.filter((item) => item.group === group).map((item) => {
+                const isSelected = item.name === project.name;
+                return (
+                  <button
+                    type="button"
+                    key={item.name}
+                    className={isSelected ? styles.selectedRow : undefined}
+                    onClick={() => onSelect(item.name)}
+                    aria-current={isSelected ? "true" : undefined}
+                  >
+                    <span className={styles.folderIcon} aria-hidden="true">▰</span>
+                    <span><strong>{item.name}</strong><small>{item.kicker}</small></span>
+                  </button>
+                );
+              })}
+            </div>
+          ))}
         </div>
         <ProjectDetail project={project} />
       </div>
@@ -132,7 +135,7 @@ function ProjectDetail({ project }: { project: FileProject }) {
       <p className={styles.summary}>{project.summary}</p>
       {project.outcomes.length > 0 && <><h3>Highlights</h3><ul>{project.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}</ul></>}
       {project.tags.length > 0 && <div className={styles.tags}>{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>}
-      {project.href ? <a className={styles.openLink} href={project.href} target="_blank" rel="noreferrer">{project.linkLabel} ↗</a> : <p>{project.linkLabel}</p>}
+      {project.href ? <a className={styles.openLink} href={project.href} target="_blank" rel="noreferrer">{project.linkLabel} ↗</a> : project.linkLabel && <p>{project.linkLabel}</p>}
     </article>
   );
 }

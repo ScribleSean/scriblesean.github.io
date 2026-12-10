@@ -32,7 +32,8 @@
 .card:hover .play, .play:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .stat { margin: -2px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .fun .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@container (max-width: 760px) { .fun .grid { grid-template-columns: 1fr; } }
+@container (max-width: 640px) { .fun .grid { grid-template-columns: 1fr; } }
+.still:hover { box-shadow: var(--shadow); --lift: 0; }
 .funHeading { margin: 0 0 16px; color: var(--muted); font-size: 15px; font-weight: 600; letter-spacing: 0; }
 @container (max-width: 640px) { .grid { grid-template-columns: 1fr; gap: 16px; } .body { padding: 16px 16px 18px; } }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; transform: none; } }

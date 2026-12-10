@@ -31,7 +31,7 @@
       "slug": "cs2-fog-model",
       "name": "CS2 fog model",
       "line": "Guesses where hidden enemies are in Counter-Strike 2 from one player's point of view.",
-      "kind": "Research · public CS2 demos",
+      "kind": "Research · public CS2 match data",
       "stat": "About 10% closer than assuming they stay where last seen (median miss 507 vs 566 units, 47 held-out matches). Early results.",
       "image": {
         "src": "/projects/fun/fps-model.jpg",

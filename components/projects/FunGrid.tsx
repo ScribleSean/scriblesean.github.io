@@ -12,7 +12,7 @@ export default function FunGrid({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) 
       <Heading id="fun-heading" className={styles.funHeading}>Just for fun</Heading>
       <div className={styles.wrap}><TiltList className={styles.grid}>
         {funProjects.map((project) => (
-          <li key={project.slug} className={styles.card} data-tilt="">
+          <li key={project.slug} className={`${styles.card} ${project.href ? "" : styles.still}`} {...(project.href ? { "data-tilt": "" } : {})}>
             {/* eslint-disable-next-line @next/next/no-img-element -- static export serves images as-is. */}
             <img className={styles.poster} src={project.image.src} alt={project.image.alt} width={project.image.width} height={project.image.height} loading="lazy" decoding="async" />
             <div className={styles.body}>

@@ -86,4 +86,4 @@
 
 /* A quiet label above each group of project folders (Current, Just for fun, Earlier). */
 .groupLabel { margin: 12px 8px 4px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
-.groupLabel:first-child { margin-top: 0; }
+[role="group"]:first-child > .groupLabel { margin-top: 0; }

@@ -150,7 +150,7 @@
           "body": [
             "Beeline reads the front app's menus, buttons and windows through the macOS Accessibility API and ranks them, with apps, settings and tabs, against what I type. Matching and speech recognition run on the Mac.",
             "Before pressing anything, a bee flies to the target and says what it will do. When it lands, Beeline checks the target again and presses nothing if the window changed.",
-            "For a plan, the model gets numbered options built from what's on the Mac and replies only with option numbers. It has no tools, so it can't do anything Beeline didn't already list."
+            "For a plan, the model gets numbered options built from what's on the Mac and picks only from those options. It has no tools, so it can't do anything Beeline didn't already list."
           ]
         }
       ],
