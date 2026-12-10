@@ -112,7 +112,10 @@
   .contactActions > .primary { flex-basis: 100%; }
 }
 /* Five links share one row on the smallest phones. */
-@container portfolio (max-width: 360px) { .navigation { gap: 6px; font-size: 12px; } .contactActions > * { padding-inline: 12px; } }
+/* Five links share one row on phones; space-between spreads them, so the gap only sets the minimum. */
+@container portfolio (max-width: 560px) { .navigation { gap: 6px; } }
+@container portfolio (max-width: 420px) { .navigation { font-size: 13px; } }
+@container portfolio (max-width: 360px) { .navigation { font-size: 12px; } .contactActions > * { padding-inline: 12px; } }
 @media (prefers-reduced-motion: reduce) { .portfolio * { transition: none !important; } }
 
 /* As its own page (not inside the desktop), the page color runs edge to edge in either theme. */

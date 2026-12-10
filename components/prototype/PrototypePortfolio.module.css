@@ -904,10 +904,6 @@
 
 .page { container-type: inline-size; }
 .header nav a, .header>a:last-child, .computerLink { display: inline-flex; align-items: center; min-height: 44px; }
-/* The side-work labels line up with the iPad card's label wherever the card's padding changes. */
-.embedded .sideWork { padding-top: 20px; }
-@media (max-width: 760px) { .sideWork { padding-top: 20px; } .sideWork > article > :first-child { font-size: 8px; } }
-@media (max-width: 520px) { .sideWork { padding-inline: 18px; } .sideWork > article > :first-child { font-size: 9px; } }
 .timeline > * { min-width: 0; }
 @media (max-width: 760px) {
   .years button { flex: 1; min-width: 0; justify-content: center; padding: 10px 5px; }
@@ -920,7 +916,8 @@
   .embedded .years button span { display: none; }
   .embedded .header { gap: 10px; }
   .embedded .header nav { gap: 12px; font-size: 10px; }
-  .embedded .header > a:last-child, .embedded .sectionTitle > p, .embedded .preview { display: none; }
+  .embedded .sectionTitle > p, .embedded .preview { display: none; }
+  .embedded .header > a:last-child { font-size: 10px; }
   .embedded .disciplines { font-size: 23px; }
   .embedded .morph { min-width: 100%; }
   .embedded .sectionTitle h2 { font-size: 34px; }
@@ -939,3 +936,7 @@
 .freelanceNote h3 a { color: var(--text); }
 .freelanceNote h3 a:hover { color: var(--accent); }
 .freelanceNote p:last-child { margin: 4px 0 0; font-size: 14px; line-height: 1.55; color: var(--body); }
+/* The side-work labels line up with the iPad card's label wherever the card's padding changes (after the base .sideWork rules, so they win). */
+.embedded .sideWork { padding-top: 20px; }
+@media (max-width: 760px) { .sideWork { padding-top: 20px; } .sideWork > article > :first-child { font-size: 8px; } }
+@media (max-width: 520px) { .sideWork { padding-inline: 18px; } .sideWork > article > :first-child { font-size: 9px; } }

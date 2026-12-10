@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { contact, education } from "@/data/resume";
 import { ogImage } from "@/lib/site";
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://scriblesean.github.io").replace(/\/$/, "");
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://arackal.org").replace(/\/$/, "");
 export const personName = "Sean Arackal";
 export const headline = "I build AI agents and the tools around them.";
 export const homeDescription = "Sean Arackal builds AI agents and the tools around them. A 3D GameCube desk with a working desktop inside the CRT, plus his projects, résumé and contact.";

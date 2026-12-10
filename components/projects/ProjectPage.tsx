@@ -30,7 +30,7 @@ export function ProjectsShell({ children }: { children: React.ReactNode }) {
             <Link href="/projects/">Projects</Link>
             <Link href="/portfolio/">Portfolio</Link>
             <a href="/resume/sean-arackal-resume.pdf" target="_blank" rel="noreferrer">Résumé ↗</a>
-            <Link href="/">3D site ↗</Link>
+            <Link href="/">3D site</Link>
           </nav>
           <TimeToggle className={styles.time} />
         </div>

@@ -46,8 +46,8 @@ export default function PortfolioContent({ onContact, embedded = false }: Portfo
           <a href="#work">Projects</a>
           <a href="#experience">Experience</a>
           <a href="#research">Research</a>
-          <a href={resumeHref} {...external}>Résumé</a>
-          {!embedded && <Link href="/">3D site ↗</Link>}
+          <a href={resumeHref} {...external}>Résumé ↗</a>
+          {!embedded && <Link href="/">3D site</Link>}
         </nav>
         {!embedded && <TimeToggle className={styles.time} />}
       </div>
