@@ -19,6 +19,7 @@ This table lists what a visitor can do and which test checks it. `npm test` runs
 | Portfolio page | `/portfolio/` | none (built by `npm run build`) |
 | Project pages, light and dark | `/projects/`, `/projects/<slug>/` | `featured-projects.test.ts` (content, images, links, privacy) |
 | Just for fun: playful projects with a screenshot and a Play link | `/projects/`, `/portfolio/` under the featured cards | `fun-projects.test.ts` (one line, 16:9 JPEG, arackal.org link) |
+| Keyboard focus on project cards | Tab through /projects/ or /portfolio/ | `card-focus.browser.mjs` (one ring, on the card) (not run) |
 | Resume page and PDF | `/resume/`, Files | none |
 | Share image, sitemap, robots | `/og.png`, `/sitemap.xml`, `/robots.txt` | `seo.test.ts` (sitemap); `built-site.check.ts` (one site across canonical, sitemap, robots) |
 | Canonical URLs, link previews and structured data (WebSite, ProfilePage) | every page; `/`, `/portfolio/` | `seo.test.ts`; `built-site.check.ts` (every exported page has one valid preview: title, tags, images on the site and in `out/`; no phone numbers or local paths in `out/` text or PDFs) |
