@@ -7,10 +7,10 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
 const problems = [];
 try {
   for (const route of ['/projects/', '/portfolio/']) {
-    for (const name of ['Observatory', 'Play Country Race']) {
+    for (const name of ['Observatory', 'Play Country Race ↗']) {
       const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
       await page.goto(base + route);
-      const link = page.locator('a', { hasText: name }).first();
+      const link = page.getByRole('link', { name, exact: true }).first();
       await link.focus();
       await page.keyboard.press('Shift+Tab');
       await page.keyboard.press('Tab');
@@ -23,6 +23,16 @@ try {
       if (r.card === 'none') problems.push(`${route} ${name}: card draws no ring`);
       await page.close();
     }
+    // Other links in a card (demo, source) are not the card link, so they keep their own ring.
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await page.goto(base + route);
+    const demo = page.getByRole('link', { name: 'Try the demo ↗' }).first();
+    await demo.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    const own = await demo.evaluate((a) => getComputedStyle(a).outlineStyle);
+    if (own === 'none') problems.push(`${route} Try the demo: lost its focus ring`);
+    await page.close();
   }
   assert.deepEqual(problems, []);
   console.log('PASS: a focused card shows one ring, on the card');
