@@ -15,6 +15,19 @@
       }
     },
     {
+      "slug": "cantolingo",
+      "name": "Cantolingo",
+      "line": "A Cantonese course for English speakers: short lessons, Jyutping, real audio, spaced review.",
+      "kind": "Web app · invite only",
+      "href": "https://canto.arackal.org/",
+      "image": {
+        "src": "/projects/fun/cantolingo.jpg",
+        "width": 1280,
+        "height": 720,
+        "alt": "A Cantolingo lesson: three Cantonese lines in Jyutping with audio buttons, the answer Pretty good marked correct, and a Continue button."
+      }
+    },
+    {
       "slug": "cube-race",
       "name": "Cube race",
       "line": "A live 1v1 Rubik's cube race: same scramble, separate timers, first to three rounds.",
