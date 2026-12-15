@@ -15,6 +15,7 @@
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   --glow: rgb(150 178 120 / 26%); --glow-strong: #b9d39c; --grid: rgb(41 45 40 / 5.5%);
   --ink: #23271f; --on-ink: #f1eee8;
+  --shot-filter: none;
   --radius: 14px; --radius-sm: 9px;
   --gutter: clamp(16px, 5vw, 48px);
   --page: 1120px;
@@ -30,7 +31,8 @@
     --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 25%);
     --shadow-lift: 0 2px 4px rgb(0 0 0 / 35%), 0 18px 48px rgb(0 0 0 / 40%);
     --glow: rgb(118 128 214 / 20%); --glow-strong: #aab3ff; --grid: rgb(236 235 228 / 4.5%);
-    --ink: #e9e7f3; --on-ink: #17181f;
+    --ink: #0e100d; --on-ink: #eeece6;
+    --shot-filter: brightness(.84) contrast(1.05) saturate(.92);
   color-scheme: dark;
 }
 /* Golden hour: the same paper, warmed, with a clay accent, to match the room's late light. */
@@ -50,7 +52,8 @@
     --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 25%);
     --shadow-lift: 0 2px 4px rgb(0 0 0 / 35%), 0 18px 48px rgb(0 0 0 / 40%);
     --glow: rgb(118 128 214 / 20%); --glow-strong: #aab3ff; --grid: rgb(236 235 228 / 4.5%);
-    --ink: #e9e7f3; --on-ink: #17181f;
+    --ink: #0e100d; --on-ink: #eeece6;
+    --shot-filter: brightness(.84) contrast(1.05) saturate(.92);
     color-scheme: dark;
   }
 }

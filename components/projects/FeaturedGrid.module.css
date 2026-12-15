@@ -8,8 +8,8 @@
 .card:hover { --cell: var(--surface); }
 .index { flex: none; color: var(--faint); font: 500 12px/1 var(--mono); letter-spacing: .04em; }
 .frame { display: block; overflow: hidden; border-bottom: 1px solid var(--line); background: linear-gradient(135deg, var(--sunken), var(--accent-soft)); }
-.poster { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
-.card:hover .poster { transform: scale(1.025); }
+.poster { display: block; filter: var(--shot-filter, none); width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.card:hover .poster { transform: scale(1.025); filter: none; }
 .body { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 18px 22px 20px; }
 .top { display: flex; align-items: center; gap: 10px; }
 .top img, .top > span:first-child { flex: none; }
@@ -51,7 +51,7 @@
 .fun { margin-top: clamp(28px, 5cqw, 44px); }
 .funHeading { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; color: var(--muted); font: 500 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .funHeading::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.rows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
 .rowItem { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .thumb { display: block; width: 112px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 6px; background: var(--sunken); }
 .rowKind { margin: 0 0 2px; color: var(--muted); font: 12px/1.5 var(--mono); }
@@ -60,6 +60,13 @@
 .rowLine { margin: 3px 0 0; color: var(--body); font-size: 14px; line-height: 1.55; }
 .stat { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
 
+/* The lead card stacks once its half of the row is too narrow for the words. */
+@container (max-width: 860px) {
+  .wide { flex-direction: column; }
+  .wide .frame { flex: none; border-right: 0; border-bottom: 1px solid var(--line); }
+  .wide .poster { height: auto; }
+  .wide .body { padding: 20px 22px 22px; }
+}
 @container (max-width: 640px) {
   .grid { grid-template-columns: 1fr; }
   .poster { aspect-ratio: 2 / 1; }

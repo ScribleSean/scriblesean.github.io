@@ -40,16 +40,18 @@ function SectionHead({ index, id, title, note }: { index: string; id: string; ti
   </div>;
 }
 
-// The hero's right column: the 3D desk this site opens on, in a ruled cell with a mark at each corner.
+// The hero's right column: the 3D desk this site opens on, lit like the room is right now (day, golden hour or night).
+const deskAlt = "The 3D desk this site opens on: a CRT showing Melee, a green GameCube, a purple controller and a Fox figure on a sage rug.";
 function DeskCell({ embedded }: { embedded: boolean }) {
-  const picture = <>
-    {/* eslint-disable-next-line @next/next/no-img-element -- static export serves images as-is. */}
-    <img src="/scene/interactive-scene.jpg" alt="The 3D desk this site opens on: a CRT showing Melee, a green GameCube, a purple controller and a Fox figure." width={1280} height={720} loading="eager" decoding="async" />
-    <span className={styles.deskCaption}>{embedded ? "You are here: inside the CRT" : "Step into the 3D desk →"}</span>
-  </>;
+  const picture = <span className={styles.deskPicture}>
+    {(["day", "golden", "night"] as const).map((phase) => (
+      // eslint-disable-next-line @next/next/no-img-element -- static export serves images as-is.
+      <img key={phase} data-phase={phase} src={`/scene/desk-${phase}.jpg`} alt={phase === "day" ? deskAlt : ""} width={960} height={600} loading={phase === "day" ? "eager" : "lazy"} decoding="async" />
+    ))}
+  </span>;
+  const caption = <span className={styles.deskCaption}><span>{embedded ? "You are here" : "The 3D desk"}</span><span>{embedded ? "inside the CRT" : "Step inside →"}</span></span>;
   return <figure className={styles.deskCell}>
-    <i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" />
-    {embedded ? <div className={styles.deskPicture}>{picture}</div> : <Link className={styles.deskPicture} href="/">{picture}</Link>}
+    {embedded ? <div className={styles.deskLink}>{picture}{caption}</div> : <Link className={styles.deskLink} href="/">{picture}{caption}</Link>}
   </figure>;
 }
 
@@ -106,7 +108,7 @@ export default function PortfolioContent({ onContact, embedded = false }: Portfo
         <FunGrid>
           <li className={gridStyles.rowItem}>
             {/* eslint-disable-next-line @next/next/no-img-element -- static export serves images as-is. */}
-            <img className={gridStyles.thumb} src="/scene/interactive-scene.jpg" alt="" width={1280} height={720} loading="lazy" decoding="async" />
+            <img className={gridStyles.thumb} src="/scene/desk-day.jpg" alt="" width={960} height={600} loading="lazy" decoding="async" />
             <div>
               <p className={gridStyles.rowKind}>This site</p>
               <h4 className={gridStyles.rowTitle}>{embedded ? "Interactive portfolio" : <Link href="/">Interactive portfolio</Link>}</h4>

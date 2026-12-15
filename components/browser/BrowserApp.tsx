@@ -55,9 +55,24 @@ export default function BrowserApp({ portfolio, request = null }: { portfolio: R
     if (section?.kind === "portfolio" && section.section && scrollToSection(box, section.section)) return;
     box.scrollTo({ top: 0, behavior: "instant" });
   }
+  // The page is still settling when it opens (the window grows, images load), so the jump repeats briefly,
+  // and stops as soon as the visitor scrolls on their own.
   useEffect(() => {
+    const box = content.current;
+    let userMoved = false;
+    const stop = () => { userMoved = true; };
+    box?.addEventListener("wheel", stop, { passive: true });
+    box?.addEventListener("touchstart", stop, { passive: true });
+    box?.addEventListener("keydown", stop);
     const frame = requestAnimationFrame(() => jump(url));
-    return () => cancelAnimationFrame(frame);
+    const timers = [250, 700, 1400].map((delay) => window.setTimeout(() => { if (!userMoved) jump(url); }, delay));
+    return () => {
+      cancelAnimationFrame(frame);
+      timers.forEach(window.clearTimeout);
+      box?.removeEventListener("wheel", stop);
+      box?.removeEventListener("touchstart", stop);
+      box?.removeEventListener("keydown", stop);
+    };
   }, [url, reload]);
 
   useEffect(() => {

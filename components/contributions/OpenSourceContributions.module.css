@@ -6,7 +6,7 @@
 .item h3 a:hover { color: var(--accent); }
 .summary { margin: 4px 0 0; color: var(--body); font-size: 15px; line-height: 1.6; }
 /* Before the first merge: a dashed slot the list will fill. */
-.empty { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 18px 22px; border: 1px dashed var(--line-strong); border-radius: var(--radius); color: var(--muted); font-size: 15px; }
+.empty { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 20px 22px; border-block: 1px solid var(--line-strong); background: var(--sunken); color: var(--muted); font-size: 15px; }
 .empty p { margin: 0; max-width: 40em; }
 .empty a { color: var(--accent); font-weight: 550; white-space: nowrap; }
 .empty a:hover { text-decoration: underline; text-underline-offset: 3px; }

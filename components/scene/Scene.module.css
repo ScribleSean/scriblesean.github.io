@@ -74,7 +74,7 @@
   .hud i { display: none; }
   /* Phones: the filled entry cell takes the bar's top row, the four links share the row under it. */
   .footer { flex-wrap: wrap; justify-content: center; max-width: 360px; }
-  .footer .entryButton { flex-basis: 100%; border-bottom: 1px solid var(--bar-line); }
+  .footer .entryButton { flex-basis: 100%; min-height: 40px; border-bottom: 1px solid var(--bar-line); }
   .footer > .entryButton + * { border-left: 0; }
   .footer > :not(.entryButton) { flex: 1 1 0; padding: 0 6px; }
   .bottom { bottom: max(22px, env(safe-area-inset-bottom)); gap: 10px; }
@@ -111,7 +111,8 @@
 :global(html[data-phase="night"]) .hud { border-color: #ffffff17; }
 :global(html[data-phase="night"]) .hud i { border-color: #ffffff40; }
 :global(html[data-phase="golden"]) .footer { background: #f8e8d4b8; }
-:global(html[data-phase="night"]) .footer .entryButton { background: #ecebe4; color: #1a1a21; }
+:global(html[data-phase="night"]) .footer .entryButton { background: #3a3946; color: #f2f0f6; }
+:global(html[data-phase="night"]) .footer .entryButton:hover { background: #4a4858; }
 :global(html[data-phase="night"]) .back { background: #2a2933e6; border-color: #ffffff1f; color: #ecebe4; }
 :global(html[data-phase="night"]) .loadingDesk button { background: #2a2933; border-color: #ffffff1f; color: #ecebe4; }
 :global(html[data-phase="night"]) .loadingMark { border-color: #6d6880; }
