@@ -1,24 +1,24 @@
+import { pullRequests } from "@/data/open-source";
 import styles from "./OpenSourceContributions.module.css";
 
-const contributions = [
-  {
-    name: "tscircuit/image-utils",
-    url: "https://github.com/tscircuit/image-utils/pull/41",
-    summary: "A proposed fix for PNG comparison thresholds, with regression tests and documentation.",
-  },
-  {
-    name: "color-js/color.js",
-    url: "https://github.com/color-js/color.js/pull/767",
-    summary: "A proposed parser fix to reject unexpected punctuation in color functions, with regression tests.",
-  },
-];
+const mergedDate = (day: string) => new Date(`${day}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 
-export default function OpenSourceContributions() {
-  return <article className={styles.contributions} aria-label="Open-source contributions">
-    <p className={styles.label}>Open source pull requests</p>
-    <ul>{contributions.map(contribution => <li key={contribution.url}>
-      <div className={styles.title}><a href={contribution.url} target="_blank" rel="noreferrer">{contribution.name} ↗</a></div>
-      <p>{contribution.summary}</p>
-    </li>)}</ul>
-  </article>;
+// Merged pull requests to other people's projects, read from data/open-source.json. Until the first lands, one quiet line.
+export default function OpenSourceContributions({ github }: { github: string }) {
+  if (!pullRequests.length) {
+    return <div className={styles.empty}>
+      <p>Fixes I land in other people’s projects go here as they merge, each with what it changed.</p>
+      <a href={`${github}?tab=repositories`} target="_blank" rel="noreferrer">My public repositories ↗</a>
+    </div>;
+  }
+  return <ol className={styles.list}>
+    {pullRequests.map((pr) => <li key={pr.url} className={styles.item}>
+      <p className={styles.when}>{mergedDate(pr.merged)}</p>
+      <div>
+        <p className={styles.repo}>{pr.repo}</p>
+        <h3><a href={pr.url} target="_blank" rel="noreferrer">{pr.title} ↗</a></h3>
+        <p className={styles.summary}>{pr.summary}</p>
+      </div>
+    </li>)}
+  </ol>;
 }

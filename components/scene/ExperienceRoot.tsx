@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { Component, useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Component, useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { initialSceneState, sceneReducer, shouldPlayGame } from "@/lib/scene-state";
 import { getMotionPreference, getPhone, getVisibility, setMotionPreference, subscribeMotion, subscribePhone, subscribeVisibility } from "@/lib/browser-preferences";
@@ -94,15 +94,13 @@ export default function ExperienceRoot({ prototype = false }: { prototype?: bool
   const [desktopOpened, setDesktopOpened] = useState(false);
   const [openRequest, setOpenRequest] = useState<AppOpenRequest | null>(null);
   const openRequestCount = useRef(0);
-  const [videoPaused, setVideoPaused] = useState<boolean | null>(null);
-  const gamePaused = videoPaused ?? reducedMotion;
   const [screenHost] = useState(createScreenHost);
   const [slot, onSlotChange] = useReducer(slotReducer, { count: 0, generation: 0 });
   const [messageStore] = useState(() => createThreadStore());
 
-  const requestApp = useCallback((app: AppOpenRequest["app"]) => {
+  const requestApp = useCallback((app: AppOpenRequest["app"], url?: string) => {
     openRequestCount.current += 1;
-    setOpenRequest({ app, id: openRequestCount.current });
+    setOpenRequest({ app, id: openRequestCount.current, ...(url ? { url } : {}) });
   }, []);
 
   // Any touch phone gets the full-size desktop when it opens flat, including the fallback after a WebGL failure.
@@ -149,16 +147,25 @@ export default function ExperienceRoot({ prototype = false }: { prototype?: bool
     dispatch({ type: "approach" });
   }
 
-  function enter(contact = false) {
+  // Contact opens Messages; Projects and Portfolio open the site in the desktop's browser, so every link stays in the CRT.
+  type Destination = { app: "messages" } | { app: "chrome"; url: string };
+  function enter(destination?: Destination) {
     warmDesktop();
     const useFallback = degraded || !sceneReady || phoneFull;
-    if (contact) requestApp("messages");
+    if (destination) requestApp(destination.app, destination.app === "chrome" ? destination.url : undefined);
     else setOpenRequest(null);
     setDesktopOpened(true);
     // The 3D room unmounts behind the full-screen phone desktop; show the loader until it redraws on the way back.
     if (phoneFull) setSceneReady(false);
     if (useFallback && !state.mobileOpen) window.history.pushState({ seanMobile: true }, "", "?view=portfolio");
-    dispatch({ type: contact ? "contact" : "enter", mobile: useFallback });
+    dispatch({ type: destination ? "contact" : "enter", mobile: useFallback });
+  }
+
+  // A plain click stays in the CRT; a modified click (new tab) still gets the standalone page.
+  function inShell(event: MouseEvent<HTMLAnchorElement>, url: string) {
+    if (prototype || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    enter({ app: "chrome", url });
   }
 
   function activateScreen() {
@@ -196,8 +203,7 @@ export default function ExperienceRoot({ prototype = false }: { prototype?: bool
       /></DesktopBoundary>}
     </div>
     <div className={`${styles.gameLayer} ${state.screen === "desktop" ? styles.minimized : ""}`} inert={state.screen === "desktop"}>
-      {/* Moving the screen reloads the YouTube iframe. */}
-      <MeleePlayer key={slot.generation} playing={shouldPlayGame(state, documentVisible, gamePaused)} />
+      <MeleePlayer key={slot.generation} playing={shouldPlayGame(state, documentVisible, reducedMotion)} />
       {/* Inside the game layer so the video notice's link can sit above it. */}
       {state.screen === "game" && <button type="button" className={styles.screenHit}
         aria-label={state.camera === "entered" ? "Minimize Melee to desktop" : "Enter the CRT"}
@@ -214,9 +220,9 @@ export default function ExperienceRoot({ prototype = false }: { prototype?: bool
   const screenSlot = screenHost ? <ScreenSlot host={screenHost} onSlotChange={onSlotChange} /> : null;
 
   return <main data-phone-desktop={phoneDesktop} data-camera={state.camera} data-camera-reset={cameraResetKey} className={styles.experience} aria-label="Sean Arackal's interactive portfolio">
+    {!state.mobileOpen && <div className={styles.hud} data-hidden={state.camera !== "room"} aria-hidden="true"><i /><i /><i /><i /></div>}
     {!state.mobileOpen && <header className={styles.identity} data-hidden={state.camera !== "room"}>
       <h1><AssembleName text="Sean Arackal" /></h1>
-      <p>I build AI agents and the tools around them.</p>
     </header>}
     {!state.mobileOpen && state.camera === "room" && <TimeToggle className={styles.time} />}
     {degraded || state.mobileOpen ? fallback : <SceneBoundary fallback={fallback} onFailure={recoverDesktop}>
@@ -231,13 +237,12 @@ export default function ExperienceRoot({ prototype = false }: { prototype?: bool
       </div>
     </SceneBoundary>}
     {!state.mobileOpen && <div className={styles.bottom}>
-      {!degraded && state.camera === "room" && <button type="button" className={styles.entryButton} onClick={approach}>Go to the desk</button>}
       {state.camera !== "entered" && <footer className={styles.footer}>
-        <Link href="/projects/">Projects</Link>
-        <a href={prototype ? "/prototype/" : "/portfolio/"}>Portfolio</a>
+        {!degraded && state.camera === "room" && <button type="button" className={styles.entryButton} onClick={approach}>Go to the desk</button>}
+        <Link href="/projects/" onClick={(event) => inShell(event, "/portfolio/#work")}>Projects</Link>
+        <a href={prototype ? "/prototype/" : "/portfolio/"} onClick={(event) => inShell(event, "/portfolio/")}>Portfolio</a>
         <a href="/resume/sean-arackal-resume.pdf" target="_blank" rel="noreferrer">Résumé</a>
-        <button type="button" onClick={() => enter(true)}>Contact</button>
-        <button type="button" onClick={() => setVideoPaused(!gamePaused)}>{gamePaused ? "Play video" : "Pause video"}</button>
+        <button type="button" onClick={() => enter({ app: "messages" })}>Contact</button>
       </footer>}
     </div>}
     {!degraded && !phoneOpen && state.camera !== "room" && <button type="button" className={styles.back} onClick={backToDesk}>↖ Back to desk</button>}

@@ -1,31 +1,19 @@
 {
-  "$comment": "Playful projects: a real screenshot and one line each. Swap an image when its game's look changes (Country Race's next release brings a new look).",
+  "$comment": "More projects, each with a real screenshot and one line. Country Race shows with the main projects; the rest sit under Also. Swap an image when its game's look changes.",
   "projects": [
     {
       "slug": "country-race",
       "name": "Country Race",
-      "line": "Name every country before the clock runs out, alone or racing up to five friends.",
-      "kind": "Browser game · multiplayer",
+      "line": "Country games to play with your friends. Test your trivia.",
+      "kind": "Browser game · play with friends",
       "href": "https://country.arackal.org/",
       "image": {
         "src": "/projects/fun/country-race.jpg",
         "width": 1280,
         "height": 720,
         "alt": "Country Race's start screen: a world map beside Play solo and Race a friend, with time limits and player colors."
-      }
-    },
-    {
-      "slug": "cube-race",
-      "name": "Cube race",
-      "line": "A live 1v1 Rubik's cube race: same scramble, separate timers, first to three rounds.",
-      "kind": "Browser game · 1v1",
-      "href": "https://cube.arackal.org/",
-      "image": {
-        "src": "/projects/fun/cube-race.jpg",
-        "width": 1280,
-        "height": 720,
-        "alt": "A cube race round: two players' score, the scramble with its unfolded cube, and the timer at 0.00."
-      }
+      },
+      "featured": true
     },
     {
       "slug": "cs2-fog-model",

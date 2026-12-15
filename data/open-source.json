@@ -1,0 +1,4 @@
+{
+  "$comment": "Merged pull requests to other people's open-source projects, newest first. The contribution pipeline appends entries here; the section shows an empty state until the first one lands. Fields: repo (owner/name), title, url (the PR), merged (YYYY-MM-DD), summary (one plain sentence).",
+  "pullRequests": []
+}

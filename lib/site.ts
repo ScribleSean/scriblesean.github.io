@@ -3,7 +3,7 @@ export const ogImage = {
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "Sean Arackal: I build AI agents and the tools around them. A screenshot of the 3D GameCube and CRT desk.",
+  alt: "Sean Arackal's portfolio. A screenshot of the 3D GameCube and CRT desk.",
 };
 
 // The home page uses the device width like every other page (the 3D camera fits itself to the screen shape), with the room color for the browser bar.

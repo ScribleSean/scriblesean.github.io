@@ -1,12 +1,22 @@
 /* The hint and the footer stack at the bottom, so a wrapped footer pushes the hint up instead of covering it. */
-.bottom { position: absolute; left: 0; right: 0; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 20; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 0 16px; pointer-events: none; }
+.bottom { position: absolute; left: 0; right: 0; bottom: max(32px, env(safe-area-inset-bottom)); z-index: 20; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 0 16px; pointer-events: none; }
 .bottom > * { pointer-events: auto; }
 .experience { position: relative; width: 100%; height: 100dvh; min-height: 0; overflow: hidden; background: #e7dece; color: #494238; isolation: isolate; }
 .canvas { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .35s ease; }
 .canvas[data-ready="true"] { opacity: 1; visibility: visible; }
-.footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 26px; color: #4c463f; font: 500 14px/1.5 var(--sans); }
-.footer a, .footer button { border: 0; background: transparent; padding: 10px 0; color: inherit; font: inherit; cursor: pointer; }
-.footer a:hover, .footer button:hover { color: #231f1a; text-decoration: underline; text-underline-offset: 5px; }
+/* The room's menu: one ruled bar of equal cells, like a console's front panel. */
+.footer { --bar-line: #4c463f26; display: flex; align-items: stretch; overflow: hidden; border: 1px solid var(--bar-line); border-radius: 12px; background: #f6f1e8b8; color: #3f3a33; font: 500 14px/1.5 var(--sans); box-shadow: 0 1px 0 #ffffff80 inset, 0 10px 30px rgb(60 50 40 / 10%); -webkit-backdrop-filter: blur(10px) saturate(1.1); backdrop-filter: blur(10px) saturate(1.1); }
+.footer a, .footer button { display: grid; place-items: center; min-height: 44px; border: 0; background: transparent; padding: 0 20px; color: inherit; font: inherit; cursor: pointer; transition: background .15s, color .15s; }
+.footer > * + * { border-left: 1px solid var(--bar-line); }
+.footer a:hover, .footer button:hover { background: #ffffffa0; color: #231f1a; }
+/* A drafting frame around the room: a hairline with a mark in each corner. */
+.hud { position: absolute; inset: 14px; z-index: 15; border: 1px solid #4c463f1f; border-radius: 20px; pointer-events: none; transition: opacity .3s ease; }
+.hud[data-hidden="true"] { opacity: 0; }
+.hud i { position: absolute; width: 14px; height: 14px; border-color: #4c463f66; border-style: solid; border-width: 0; }
+.hud i:nth-child(1) { top: 10px; left: 10px; border-top-width: 1px; border-left-width: 1px; }
+.hud i:nth-child(2) { top: 10px; right: 10px; border-top-width: 1px; border-right-width: 1px; }
+.hud i:nth-child(3) { bottom: 10px; left: 10px; border-bottom-width: 1px; border-left-width: 1px; }
+.hud i:nth-child(4) { bottom: 10px; right: 10px; border-bottom-width: 1px; border-right-width: 1px; }
 .back { position: absolute; top: 22px; left: 24px; z-index: 30; background: #f5eee1db; border: 1px solid #b8aea060; border-radius: 20px; padding: 9px 15px; color: #4c463f; font: 500 14px var(--sans); cursor: pointer; }
 .screen { width: 960px; height: 720px; position: relative; overflow: hidden; border-radius: 5.4% / 6.5%; background: #17171d; color: white; isolation: isolate; box-shadow: inset 0 0 12px #000; }
 .desktopLayer { position: absolute; inset: 0; }
@@ -14,19 +24,18 @@
 .minimized { transform: translate(23px, 470px) scale(.045); opacity: 0; pointer-events: none; }
 .reduceMotion .gameLayer { transition-duration: .01s; }
 .melee { position: absolute; inset: 0; background: #101015; overflow: hidden; }
-.videoPoster, .youtube, .youtube iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.youtube iframe { width: 133.333%; left: -16.666%; }
-.videoPoster { object-fit: cover; }
-.youtube { pointer-events: none; transition: opacity .15s; }
-.videoNotice { position: absolute; z-index: 56; bottom: 76px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; width: max-content; max-width: 80%; background: #17151ddb; border-radius: 12px; padding: 16px 22px; font-size: 17px; }
-.videoNotice a { color: #c7b6ee; text-decoration: underline; }
+.videoPoster, .clip { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+/* The clip is part of the TV picture: no controls, no hover UI, no clicks. */
+.clip { pointer-events: none; transition: opacity .15s; }
+.clip::-webkit-media-controls, .clip::-webkit-media-controls-enclosure { display: none !important; }
 .screenHit { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; border: 0; padding: 0; color: white; background: transparent; z-index: 55; }
 .screenHit:focus-visible { outline: 5px solid #aebfed; outline-offset: -8px; }
 .screenHint { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); border-radius: 6px; background: #17151dba; color: #f7f3e8; padding: 8px 16px; font: 14px ui-monospace, monospace; letter-spacing: .08em; opacity: 0; transition: opacity .12s; white-space: nowrap; }
 .screenHit:hover .screenHint, .screenHit:focus-visible .screenHint { opacity: 1; }
 .glass { position: absolute; inset: 0; border-radius: inherit; z-index: 60; pointer-events: none; box-shadow: inset 0 0 24px 6px #0008; background: linear-gradient(120deg, #ffffff0a, transparent 28%, transparent 75%, #c7b9e605); }
-.entryButton { padding: 8px 14px; border: 0; border-radius: 999px; background: #f3ede3e6; color: #3f3a33; font: 500 14px var(--sans); box-shadow: 0 1px 2px rgb(60 50 40 / 12%); white-space: nowrap; cursor: pointer; }
-.entryButton:hover { color: #373044; }
+/* The bar's first cell, filled: the one thing to do in the room. */
+.footer .entryButton { background: #3f3a33; color: #f6f1e8; white-space: nowrap; }
+.footer .entryButton:hover { background: #231f1a; color: #fff; }
 .fallback { position: absolute; inset: 0; display: grid; place-items: center; background: #e7dece; }
 .loadingDesk { display: grid; justify-items: center; gap: 16px; color: #5f5649; font: 14px/1.5 var(--sans); }
 .loadingMark { width: 38px; height: 30px; border: 1px solid #a89c8b; border-radius: 5px; position: relative; }
@@ -52,16 +61,23 @@
 .loadingApp { display: grid; min-height: 200px; place-items: center; color: #777; font: 14px system-ui, sans-serif; }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Name and one line about Sean, shown in the room view. */
-.identity { position: absolute; top: 32px; left: 36px; z-index: 20; max-width: 30em; color: #2f2a24; pointer-events: none; transition: opacity .3s ease; }
+.identity { position: absolute; top: 38px; left: 44px; z-index: 20; max-width: 30em; color: #2f2a24; pointer-events: none; transition: opacity .3s ease; }
 .identity[data-hidden="true"] { opacity: 0; }
 .identity h1 { margin: 0; font: 400 36px/1 var(--serif); letter-spacing: -.01em; }
 .identity p { margin: 6px 0 0; font: 16px/1.45 var(--sans); color: #5f5649; }
-@media (prefers-reduced-motion: reduce) { .identity { transition: none; } }
-.time { position: absolute; top: 30px; right: 32px; z-index: 20; }
+@media (prefers-reduced-motion: reduce) { .identity, .hud { transition: none; } }
+.time { position: absolute; top: 34px; right: 40px; z-index: 20; }
 @media (max-width: 760px) {
   .experience { min-height: 0; }
-  .footer { gap: 0 20px; }
-  .bottom { bottom: max(14px, env(safe-area-inset-bottom)); gap: 8px; }
+  .footer a, .footer button { padding: 0 12px; font-size: 13.5px; }
+  .hud { inset: 8px; border-radius: 14px; }
+  .hud i { display: none; }
+  /* Phones: the filled entry cell takes the bar's top row, the four links share the row under it. */
+  .footer { flex-wrap: wrap; justify-content: center; max-width: 360px; }
+  .footer .entryButton { flex-basis: 100%; border-bottom: 1px solid var(--bar-line); }
+  .footer > .entryButton + * { border-left: 0; }
+  .footer > :not(.entryButton) { flex: 1 1 0; padding: 0 6px; }
+  .bottom { bottom: max(22px, env(safe-area-inset-bottom)); gap: 10px; }
   .back { top: 14px; left: 14px; }
   .identity { top: 20px; left: 20px; right: 150px; }
   .time { top: 18px; right: 16px; }
@@ -69,7 +85,7 @@
   .identity p { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .canvas, .gameLayer, .screenHint, .youtube { transition: none; }
+  .canvas, .gameLayer, .screenHint, .clip { transition: none; }
   .phoneDesktop { animation: none; }
 }
 
@@ -90,9 +106,13 @@
 :global(html[data-phase="night"]) .experience, :global(html[data-phase="night"]) .fallback, :global(html[data-phase="night"]) .fallbackDesktop { background: #1a1a21; color: #d9d5e2; }
 :global(html[data-phase="night"]) .identity { color: #ecebe4; }
 :global(html[data-phase="night"]) .identity p, :global(html[data-phase="night"]) .loadingDesk { color: #b9b4c6; }
-:global(html[data-phase="night"]) .footer { color: #dcd8e4; }
-:global(html[data-phase="night"]) .footer a:hover, :global(html[data-phase="night"]) .footer button:hover { color: #fff; }
-:global(html[data-phase="night"]) .entryButton, :global(html[data-phase="night"]) .back { background: #2a2933e6; border-color: #ffffff1f; color: #ecebe4; }
+:global(html[data-phase="night"]) .footer { --bar-line: #ffffff1f; background: #24232cc4; color: #dcd8e4; box-shadow: 0 10px 30px rgb(0 0 0 / 30%); }
+:global(html[data-phase="night"]) .footer a:hover, :global(html[data-phase="night"]) .footer button:hover { background: #ffffff14; color: #fff; }
+:global(html[data-phase="night"]) .hud { border-color: #ffffff17; }
+:global(html[data-phase="night"]) .hud i { border-color: #ffffff40; }
+:global(html[data-phase="golden"]) .footer { background: #f8e8d4b8; }
+:global(html[data-phase="night"]) .footer .entryButton { background: #ecebe4; color: #1a1a21; }
+:global(html[data-phase="night"]) .back { background: #2a2933e6; border-color: #ffffff1f; color: #ecebe4; }
 :global(html[data-phase="night"]) .loadingDesk button { background: #2a2933; border-color: #ffffff1f; color: #ecebe4; }
 :global(html[data-phase="night"]) .loadingMark { border-color: #6d6880; }
 :global(html[data-phase="night"]) .loadingMark::after { background: #6d6880; }

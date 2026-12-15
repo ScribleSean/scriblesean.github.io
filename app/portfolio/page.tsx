@@ -5,7 +5,7 @@ import { JsonLd, pageMetadata, profileJsonLd } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   path: "/portfolio/",
   title: "Portfolio",
-  description: "Sean Arackal builds AI agents and the tools around them. Projects, work history, research and résumé. Computer science, WPI.",
+  description: "Sean Arackal's portfolio: projects, work history, research and résumé. Computer science, WPI.",
 });
 
 export default function PortfolioPage() {

@@ -5,20 +5,20 @@ This table lists what a visitor can do and which test checks it. `npm test` runs
 | Feature | How a visitor reaches it | Checked by |
 | --- | --- | --- |
 | 3D desk: approach, rotate, zoom, back | `/`, click or drag the scene | `scene-state.test.ts` (camera states); `camera-motion.browser.mjs` (not run) |
-| Melee video on the CRT, pause, reduced motion | `/`, plays on load; "Pause video" | `scene-state.test.ts` (when it plays); `video-autoplay.browser.mjs`, `video-fallback.browser.mjs` (reduced motion loads nothing from YouTube) (not run) |
-| Video fallback notice and "Watch the original" link | `/` when YouTube won't play | `video-fallback.browser.mjs` (not run) |
-| Enter the CRT desktop, contact shortcut | `/`, "Enter the CRT" or "Contact" | `scene-state.test.ts` |
+| Melee clip on the CRT: muted, looped, no controls; still with reduced motion | `/`, plays on load | `scene-state.test.ts` (when it plays); `video-autoplay.browser.mjs`, `video-fallback.browser.mjs` (missing file keeps the poster; nothing from YouTube) (not run) |
+| Enter the CRT desktop; Projects, Portfolio and Contact open inside it | `/`, "Enter the CRT" or the bottom bar | `scene-state.test.ts`; `in-shell-nav.browser.mjs` (not run) |
 | Reload after a failed desktop load | `/`, after a deploy replaced chunks | `desktop-load-recovery.browser.mjs` (not run) |
 | Desktop windows: open, move, resize, minimize, maximize, close | dock inside the CRT | `window-manager.test.ts`; `desktop-usability.browser.mjs` (not run) |
-| Desktop browser: address bar, portfolio inside, outside links | Chrome in the dock | `browser-navigation.test.ts` |
+| Desktop browser: address bar, portfolio and project pages inside, outside links in a new tab | Chrome in the dock | `browser-navigation.test.ts`; `in-shell-nav.browser.mjs` (not run) |
 | Files: contributions and resume | Files in the dock | none |
 | Messages: compose, edit, send, email fallback | Messages in the dock | `message-thread.test.ts`, `message-transport.test.ts` |
 | Photos, Settings | dock | none |
 | Slippi: back to the video | dock | `scene-state.test.ts` (restore-game) |
-| Name and role line; Portfolio, Résumé and Contact links | `/`, top left and footer | `room-header.browser.mjs` (name clears the time button at 320–375 px) (not run) |
+| Name; Go to the desk, Projects, Portfolio, Résumé and Contact bar | `/`, top left and bottom | `room-header.browser.mjs` (name clears the time button at 320–375 px) (not run) |
 | Portfolio page | `/portfolio/` | none (built by `npm run build`) |
 | Project pages, light and dark | `/projects/`, `/projects/<slug>/` | `featured-projects.test.ts` (content, images, links, privacy) |
-| Just for fun: playful projects with a screenshot and a Play link | `/projects/`, `/portfolio/` under the featured cards | `fun-projects.test.ts` (one line, 16:9 JPEG, arackal.org link) |
+| Country Race in the projects grid; Also rows (CS2 fog model, this site) | `/projects/`, `/portfolio/` | `fun-projects.test.ts` (one line, 16:9 JPEG, arackal.org link) |
+| Open source: merged pull requests from `data/open-source.json`, empty state until the first | `/portfolio/#open-source` | `open-source.test.ts` (each entry is a dated GitHub PR with one line) |
 | Keyboard focus on project cards | Tab through /projects/ or /portfolio/ | `card-focus.browser.mjs` (one ring, on the card) (not run) |
 | Resume page and PDF | `/resume/`, Files | none |
 | Share image, sitemap, robots | `/og.png`, `/sitemap.xml`, `/robots.txt` | `seo.test.ts` (sitemap); `built-site.check.ts` (one site across canonical, sitemap, robots) |

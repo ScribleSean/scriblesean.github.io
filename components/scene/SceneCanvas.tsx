@@ -164,6 +164,34 @@ function ContextRecovery({ onFailure }: { onFailure: () => void }) {
   return null;
 }
 
+// A sage rug just past the desk's legs: it grounds the furniture and echoes the site's accent.
+function roundedRect(width: number, depth: number, radius: number) {
+  const shape = new THREE.Shape();
+  const x = -width / 2, y = -depth / 2;
+  shape.moveTo(x + radius, y);
+  shape.lineTo(x + width - radius, y);
+  shape.quadraticCurveTo(x + width, y, x + width, y + radius);
+  shape.lineTo(x + width, y + depth - radius);
+  shape.quadraticCurveTo(x + width, y + depth, x + width - radius, y + depth);
+  shape.lineTo(x + radius, y + depth);
+  shape.quadraticCurveTo(x, y + depth, x, y + depth - radius);
+  shape.lineTo(x, y + radius);
+  shape.quadraticCurveTo(x, y, x + radius, y);
+  return new THREE.ShapeGeometry(shape, 6);
+}
+const rugLayers = [
+  { geometry: roundedRect(8.2, 4.9, .4), color: "#8f9c80", lift: 0 },
+  { geometry: roundedRect(7.8, 4.5, .28), color: "#e9e1d1", lift: .001 },
+  { geometry: roundedRect(7.64, 4.34, .24), color: "#9aa78b", lift: .002 },
+];
+function Rug() {
+  return <group position={[0, -.715, .1]} rotation={[-Math.PI / 2, 0, 0]}>
+    {rugLayers.map((layer, i) => <mesh key={i} geometry={layer.geometry} position={[0, 0, layer.lift]} receiveShadow onClick={(event) => event.stopPropagation()}>
+      <meshStandardMaterial color={layer.color} roughness={1} polygonOffset polygonOffsetFactor={-1 - i} />
+    </mesh>)}
+  </group>;
+}
+
 export default function SceneCanvas({ view, reducedMotion, screen, onReady, onApproach, onFailure, resetKey, phase = "day" }: {
   view: CameraView;
   phase?: Phase;
@@ -211,6 +239,7 @@ export default function SceneCanvas({ view, reducedMotion, screen, onReady, onAp
         <planeGeometry args={[200, 200]} />
         <meshStandardMaterial color={look.room} roughness={1} />
       </mesh>
+      <Rug />
       <mesh geometry={studioBackdrop} receiveShadow onClick={(event) => event.stopPropagation()}>
         <meshStandardMaterial color={look.room} roughness={1} side={THREE.FrontSide} />
       </mesh>

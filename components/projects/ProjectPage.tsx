@@ -45,6 +45,16 @@ export function ProjectsShell({ children }: { children: React.ReactNode }) {
 }
 
 export default function ProjectPage({ project }: { project: FeaturedProject }) {
+  return <ProjectsShell><ProjectArticle project={project} /></ProjectsShell>;
+}
+
+// A project page inside the desktop browser: the page's look in the light theme, with no site bar.
+export function EmbeddedProject({ project }: { project: FeaturedProject }) {
+  return <div className={`${styles.page} ${styles.embedded} ledger-light`}><ProjectArticle project={project} /></div>;
+}
+
+// The page body without the site bar, so the desktop browser inside the CRT can show it too.
+export function ProjectArticle({ project }: { project: FeaturedProject }) {
   validateProjectSections(project);
   validateProjectFilm(project);
   const index = projectPages.findIndex((item) => item.slug === project.slug);
@@ -54,7 +64,6 @@ export default function ProjectPage({ project }: { project: FeaturedProject }) {
   const hasHero = Boolean(project.film || project.hero || project.heroPlaceholder);
 
   return (
-    <ProjectsShell>
       <main>
         <section className={`${styles.intro} ${hasHero ? "" : styles.introNoHero}`}>
           <div className={`${styles.wrap} ${styles.introInner}`}>
@@ -167,6 +176,5 @@ export default function ProjectPage({ project }: { project: FeaturedProject }) {
           <Link href={projectHref(next.slug)}><span>Next</span>{next.name}</Link>
         </nav>
       </main>
-    </ProjectsShell>
   );
 }

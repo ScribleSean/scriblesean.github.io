@@ -15,13 +15,13 @@ A personal portfolio built around a 3D GameCube and CRT. Enter the screen to exp
 - Open the portfolio in the desktop browser, or use the direct portfolio link above.
 - Open Messages to write a conversation and send it to me.
 
-The desktop browser shows the portfolio. Other websites and searches open in a new tab.
+Projects, Portfolio and Contact in the room's bottom bar open inside the CRT. The desktop browser shows the portfolio and each project page. Other websites and searches open in a new tab.
 
 ## How it is built
 
 Next.js and React handle the routes and desktop interface. Three.js, React Three Fiber, and Drei render the scene. GitHub Actions builds a static export for GitHub Pages, so hosting needs no application server.
 
-Project pages read `data/featured-projects.json`. Past projects, work history, and the Files app read `data/resume.json`. Resume downloads and previews use the PDF in `public/resume/`. Messages posts to a configurable external form endpoint. It is not a live chat service.
+Project pages read `data/featured-projects.json`. Open-source pull requests read `data/open-source.json`. Past projects, work history, and the Files app read `data/resume.json`. Resume downloads and previews use the PDF in `public/resume/`. Messages posts to a configurable external form endpoint. It is not a live chat service.
 
 ## Run locally
 

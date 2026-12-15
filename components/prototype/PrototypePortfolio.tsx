@@ -14,7 +14,7 @@ const milestones = [
   { year: "2023", title: "Started teaching programming", kind: "WORK · iD TECH", detail: "Taught on-site programming courses in Amherst, then individual online lessons tailored to each student's goals.", side: "On-site instructor, June to August. Online instructor, August to December." },
   { year: "2024", title: "From teaching to supporting teams", kind: "WORK · iD TECH + WPI", detail: "Became a lead instructor at iD Tech and a Peer Learning Assistant at WPI, helping students in labs and office hours.", side: "Course project: back-end development on a hospital kiosk, with indoor navigation and service requests." },
   { year: "2025", title: "Research beyond the classroom", kind: "EDUCATION + WORK", detail: "Worked with a WPI and Chulalongkorn team on digital education at Sri Sangwan School in Thailand. Returned to iD Tech as a lead instructor in Waltham.", side: "Began ReVIEW, my individual capstone exploring AI-assisted review of research recordings." },
-  { year: "2026", title: "Graduated. Kept building.", kind: "EDUCATION", detail: `${education.degree}, ${education.institution}. Graduated in May with distinction. Completed ReVIEW and a team exercise-form classification project.`, side: "Independent builds: Observatory, this interactive portfolio, and website repairs." },
+  { year: "2026", title: "Graduated. Kept building.", kind: "EDUCATION", detail: `${education.degree}, ${education.institution}. Graduated in May with distinction. Completed ReVIEW and a team exercise-form classification project.`, side: "Independent builds: Observatory and this interactive portfolio." },
 ];
 
 export default function PrototypePortfolio({ embedded = false, onContact, onPhotos }: { embedded?: boolean; onContact?: () => void; onPhotos?: () => void }) {
@@ -75,12 +75,10 @@ export default function PrototypePortfolio({ embedded = false, onContact, onPhot
         <article className={`${styles.widget} ${styles.observatory}`}><div className={styles.widgetMeta}><span>MENU BAR APP</span><span>Open source ↗</span></div><h3><em>Observatory</em></h3><p>Shows which sessions used my AI limits and when each limit runs out. Runs on my own computer.</p><a href="https://observatory.arackal.org/" target="_blank" rel="noreferrer" className={styles.screenLink}><Image src="/scene/observatory-demo.jpg" alt="Observatory with fictional sample data" width={1280} height={720} /><span>Explore the synthetic demo ↗</span></a></article>
         <article className={`${styles.widget} ${styles.play}`}><div className={styles.widgetMeta}><span>PERSONAL WEBSITE</span><span>Live ↗</span></div><h3>A desktop.<br /><em>A whole portfolio.</em></h3><p>A GameCube, a CRT, and a desktop you can explore.</p><a href="/prototype/computer/" className={styles.sceneLink}><Image src="/scene/interactive-scene.jpg" alt="Interactive portfolio computer scene" width={1280} height={720} /><span>Step inside</span></a></article>
         <article className={`${styles.widget} ${styles.repair}`}><div className={styles.widgetMeta}><span>EARLY EXPLORATION</span><span>Paused</span></div><h3>Repurposing an iPad</h3><p>Exploring how to turn an old iPad into a dedicated computing device with a custom interface. This project is currently paused.</p></article>
-        {/* Freelance and open-source work fill the cell beside the iPad card, with one label style. */}
+        {/* Open-source work fills the cell beside the iPad card. */}
         <div className={styles.sideWork}>
-          <article className={styles.freelanceNote}>
-            <p>Freelance</p><h3><a href="#contact">Website repairs</a></h3><p>Small fixes for existing websites.</p>
-          </article>
-          <OpenSourceContributions />
+          <article className={styles.freelanceNote}><p>Open source</p></article>
+          <OpenSourceContributions github={contact.github} />
         </div>
       </div>
     </section>

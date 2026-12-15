@@ -6,7 +6,7 @@ Pushing to main runs `.github/workflows/deploy.yml`, which builds the static exp
 
 Run `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build`. To check the production build, serve `out/` with any static server.
 
-The 3D renderer draws only on demand, and camera damping stops once movement settles. Shadows use a 1024px map. Each app loads the first time it opens and stays mounted while hidden. The video is muted and pauses behind the desktop or when the page is hidden.
+The 3D renderer draws only on demand, and camera damping stops once movement settles. Shadows use a 1024px map. Each app loads the first time it opens and stays mounted while hidden. The clip is muted and pauses behind the desktop, when the page is hidden, or when the visitor asks for less motion.
 
 ## Email activation
 
@@ -28,7 +28,7 @@ All download links point to `/resume/sean-arackal-resume.pdf`. The `/resume/` pa
 ## Assets
 
 - Slippi lid emblem: the official vector from https://github.com/project-slippi/slippi-launcher/blob/main/src/renderer/styles/images/slippi_logo.svg.
-- Melee video, muted: https://www.youtube.com/watch?v=TFmpEWb0Nqk&t=17s. The clip starts on the READY screen at 0:17, ends at 1:08, and loops back to READY. If YouTube blocks playback, the CRT shows a link to the original.
+- Melee clip, muted: `public/scene/melee-loop.mp4`, cut from https://www.youtube.com/watch?v=TFmpEWb0Nqk between 0:17 (the READY screen) and 1:08. It plays muted and looped with no controls. Until the file exists, the CRT shows `melee-poster.jpg`. To make it, save the source video locally and run `scripts/make-melee-clip.sh <source video>`.
 - Wallpaper reference: https://www.bubbleblabber.com/2024/03/the-big-lez-show-teases-six-part-mini-series/.
 - The phone loading image comes from a concept image. The interactive desktop scene is Three.js geometry.
 - Melee case cover reference: https://i.ebayimg.com/images/g/LGsAAeSw8rRpwa7d/s-l1200.webp.

@@ -13,6 +13,8 @@
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Inter, "Segoe UI", Roboto, Arial, sans-serif;
   --serif: var(--font-serif), "Instrument Serif", Georgia, "Times New Roman", serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --glow: rgb(150 178 120 / 26%); --glow-strong: #b9d39c; --grid: rgb(41 45 40 / 5.5%);
+  --ink: #23271f; --on-ink: #f1eee8;
   --radius: 14px; --radius-sm: 9px;
   --gutter: clamp(16px, 5vw, 48px);
   --page: 1120px;
@@ -27,7 +29,17 @@
     --accent: #a5bf95; --accent-hover: #c2d6b3; --accent-soft: #2a3227; --clay: #d98a62;
     --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 25%);
     --shadow-lift: 0 2px 4px rgb(0 0 0 / 35%), 0 18px 48px rgb(0 0 0 / 40%);
+    --glow: rgb(118 128 214 / 20%); --glow-strong: #aab3ff; --grid: rgb(236 235 228 / 4.5%);
+    --ink: #e9e7f3; --on-ink: #17181f;
   color-scheme: dark;
+}
+/* Golden hour: the same paper, warmed, with a clay accent, to match the room's late light. */
+:root[data-phase="golden"] {
+  --bg: #efe5d6; --surface: #f5ede1; --raised: #fbf6ee; --sunken: #e8dccb;
+  --line: #e2d4c1; --line-strong: #d2c1aa;
+  --accent: #9a4e29; --accent-hover: #7c3c1c; --accent-soft: #f2dfcd;
+  --glow: rgb(244 160 92 / 32%); --glow-strong: #ffb36e; --grid: rgb(90 60 30 / 6%);
+  --ink: #2e2219; --on-ink: #f8efe3;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
@@ -37,6 +49,8 @@
     --accent: #a5bf95; --accent-hover: #c2d6b3; --accent-soft: #2a3227; --clay: #d98a62;
     --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 25%);
     --shadow-lift: 0 2px 4px rgb(0 0 0 / 35%), 0 18px 48px rgb(0 0 0 / 40%);
+    --glow: rgb(118 128 214 / 20%); --glow-strong: #aab3ff; --grid: rgb(236 235 228 / 4.5%);
+    --ink: #e9e7f3; --on-ink: #17181f;
     color-scheme: dark;
   }
 }

@@ -1,9 +1,13 @@
-.contributions { color: inherit; }
-.label { margin: 0 0 4px; font-size: 13px; font-weight: 500; color: var(--muted); }
-.contributions ul { list-style: none; padding: 0; margin: 0; }
-.contributions li + li { margin-top: 14px; }
-.title { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
-.title a { font-size: 16px; font-weight: 600; color: var(--text); }
-.title a:hover { color: var(--accent); }
-.title span { font-size: 13px; color: var(--faint); }
-.contributions li p { margin: 4px 0 0; font-size: 14px; line-height: 1.55; color: var(--body); }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.item { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.when { margin: 3px 0 0; color: var(--faint); font: 13px/1.5 var(--mono); }
+.repo { margin: 0 0 2px; color: var(--muted); font: 12.5px/1.5 var(--mono); }
+.item h3 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+.item h3 a:hover { color: var(--accent); }
+.summary { margin: 4px 0 0; color: var(--body); font-size: 15px; line-height: 1.6; }
+/* Before the first merge: a dashed slot the list will fill. */
+.empty { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 18px 22px; border: 1px dashed var(--line-strong); border-radius: var(--radius); color: var(--muted); font-size: 15px; }
+.empty p { margin: 0; max-width: 40em; }
+.empty a { color: var(--accent); font-weight: 550; white-space: nowrap; }
+.empty a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@container (max-width: 760px) { .item { grid-template-columns: 1fr; gap: 4px; } }

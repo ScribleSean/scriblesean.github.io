@@ -1,6 +1,7 @@
 .page { min-height: 100vh; background: var(--bg); color: var(--text); font: 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
-:global(html):has(.page) { background: var(--bg); }
-:global(body):has(.page) { background: var(--bg); }
+:global(html):has(.page:not(.embedded)) { background: var(--bg); }
+:global(body):has(.page:not(.embedded)) { background: var(--bg); }
+.embedded { min-height: 100%; }
 
 .page a { color: inherit; text-decoration: none; }
 .page :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-radius: 4px; }
@@ -134,3 +135,6 @@
 .shotDark { display: none !important; }
 :global(html[data-theme="dark"]) .shotDark { display: block !important; }
 :global(html[data-theme="dark"]) .shotLight { display: none !important; }
+/* Inside the desktop browser the page stays light, so its shots do too. */
+:global(html) .embedded .shotDark { display: none !important; }
+:global(html) .embedded .shotLight { display: block !important; }

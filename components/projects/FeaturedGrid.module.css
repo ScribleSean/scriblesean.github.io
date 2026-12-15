@@ -1,41 +1,76 @@
 .wrap { container-type: inline-size; }
-.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.card { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius); background: var(--raised); box-shadow: var(--shadow); color: var(--text); transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0)); transition: box-shadow .2s, transform .25s cubic-bezier(.2, .8, .2, 1); }
-.card:hover { box-shadow: var(--shadow-lift); --lift: -2px; }
-.poster { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; background: var(--sunken); border-bottom: 1px solid var(--line); }
-.body { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 18px 20px 20px; }
+/* One ruled sheet: the cells share hairlines (the grid's own color shows through 1px gaps), so nothing floats. */
+.grid { --cell: var(--raised); position: relative; list-style: none; margin: 0; padding: 1px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border-radius: var(--radius); background: var(--line-strong); overflow: hidden; isolation: isolate; }
+/* The cursor's light: a soft accent glow under the hairlines, drawn only while the pointer is over the grid. */
+.grid::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 75%, transparent), transparent 70%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.grid[data-lit]::before { opacity: 1; }
+.card { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--cell); color: var(--text); transition: background .2s; }
+.card:hover { --cell: var(--surface); }
+.index { flex: none; color: var(--faint); font: 500 12px/1 var(--mono); letter-spacing: .04em; }
+.frame { display: block; overflow: hidden; border-bottom: 1px solid var(--line); background: linear-gradient(135deg, var(--sunken), var(--accent-soft)); }
+.poster { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.card:hover .poster { transform: scale(1.025); }
+.body { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 18px 22px 20px; }
 .top { display: flex; align-items: center; gap: 10px; }
 .top img, .top > span:first-child { flex: none; }
 .card :is(h2, h3, h4) { flex: 1; min-width: 0; margin: 0; font-size: 19px; font-weight: 650; letter-spacing: -.015em; line-height: 1.2; }
 .cardLink { color: inherit; text-decoration: none; }
-.cardLink::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.cardLink::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.card:hover :is(h2, h3, h4) .cardLink { color: var(--accent); }
 /* .card .cardLink outranks the pages' own focus rings (.portfolio a, .page a), so only the card shows one. */
 .card .cardLink:focus-visible { outline: none; }
-.card:has(.cardLink:focus-visible) { outline: 2px solid var(--accent); outline-offset: 0; }
-.status { flex: none; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-hover); font-size: 13px; font-weight: 500; }
+.card:has(.cardLink:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; z-index: 3; }
+.status { flex: none; padding: 3px 10px; border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 999px; background: var(--accent-soft); color: var(--accent-hover); font-size: 12px; font-weight: 550; }
 .summary { margin: 0; flex: 1; color: var(--body); font-size: 15px; line-height: 1.55; }
-.meta { display: grid; grid-template-rows: auto 22px; align-content: start; gap: 6px; margin: 6px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.meta { display: grid; grid-template-rows: auto 22px; align-content: start; gap: 6px; margin: 6px 0 0; padding-top: 12px; border-top: 1px dashed var(--line-strong); color: var(--muted); font: 12.5px/1.5 var(--mono); letter-spacing: .01em; }
 .meta > span:first-child { min-height: 1.5em; }
-.links { position: relative; z-index: 1; display: flex; gap: 18px; }
+.links { position: relative; z-index: 2; display: flex; gap: 18px; font-family: var(--sans); letter-spacing: 0; }
 .card .links a { padding-block: 8px; margin-block: -8px; color: var(--accent); font-size: 14px; font-weight: 550; }
 .links a:hover { text-decoration: underline; text-underline-offset: 3px; }
-/* The teaser is a quiet line under the grid, not a card: it has one sentence to say. */
-.teaser { grid-column: 1 / -1; background: transparent; box-shadow: none; border-radius: 0; border-top: 1px dashed var(--line-strong); }
-.teaser .body { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 14px 0 0; }
+
+/* A wide card spans the row: picture on the left, words on the right. */
+.wide { grid-column: 1 / -1; flex-direction: row; }
+.wide .frame { flex: 0 0 58%; border-bottom: 0; border-right: 1px solid var(--line); }
+.wide .poster { height: 100%; }
+.wide .body { justify-content: center; padding: 28px 32px; }
+.wide :is(h2, h3) { font-size: 26px; letter-spacing: -.02em; }
+.wide .summary { flex: none; font-size: 17px; }
+.wide .meta { grid-template-rows: auto auto; }
+/* .card a.play outranks the pages' own link color (.portfolio a, .page a). */
+.card a.play { justify-self: start; color: var(--accent); font: 550 14px/1.5 var(--sans); letter-spacing: 0; }
+.card:hover .play, .play:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+
+/* The teaser is a quiet line across the grid: it has one sentence to say. */
+.teaser { grid-column: 1 / -1; background: var(--surface); }
+.teaser .body { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 14px 22px; }
 .teaser .top { flex: none; }
 .teaser :is(h2, h3) { flex: none; font-size: 16px; color: var(--muted); }
 .teaser .summary { flex: 1 1 260px; font-size: 14px; color: var(--muted); }
-.teaser:hover { box-shadow: none; transform: none; }
 
-/* Just for fun: a small heading and the same cards, under the featured ones. */
-.fun { margin-top: clamp(36px, 6cqw, 56px); }
-/* .card a.play outranks the pages' own link color (.portfolio a, .page a). */
-.card a.play { justify-self: start; color: var(--accent); font-size: 14px; font-weight: 550; }
-.card:hover .play, .play:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
-.stat { margin: -2px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
-.fun .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@container (max-width: 640px) { .fun .grid { grid-template-columns: 1fr; } }
-.still:hover { box-shadow: var(--shadow); --lift: 0; }
-.funHeading { margin: 0 0 16px; color: var(--muted); font-size: 15px; font-weight: 600; letter-spacing: 0; }
-@container (max-width: 640px) { .grid { grid-template-columns: 1fr; gap: 16px; } .body { padding: 16px 16px 18px; } }
-@media (prefers-reduced-motion: reduce) { .card { transition: none; transform: none; } }
+/* Also: compact rows under the grid. */
+.fun { margin-top: clamp(28px, 5cqw, 44px); }
+.funHeading { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; color: var(--muted); font: 500 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.funHeading::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.rows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.rowItem { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.thumb { display: block; width: 112px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 6px; background: var(--sunken); }
+.rowKind { margin: 0 0 2px; color: var(--muted); font: 12px/1.5 var(--mono); }
+.rowTitle { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.rowTitle a:hover { color: var(--accent); }
+.rowLine { margin: 3px 0 0; color: var(--body); font-size: 14px; line-height: 1.55; }
+.stat { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+@container (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .poster { aspect-ratio: 2 / 1; }
+  .body { padding: 16px 16px 18px; }
+  .wide { flex-direction: column; }
+  .wide .frame { flex: none; border-right: 0; border-bottom: 1px solid var(--line); }
+  .wide .body { padding: 18px 16px 20px; }
+  .wide :is(h2, h3) { font-size: 21px; }
+  .wide .summary { font-size: 15px; }
+  .rows { grid-template-columns: 1fr; }
+  .rowItem { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; }
+  .thumb { width: 88px; }
+}
+@media (prefers-reduced-motion: reduce) { .card, .poster, .grid::before { transition: none; } .card:hover .poster { transform: none; } }

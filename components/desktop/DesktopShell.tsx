@@ -2,7 +2,7 @@
 
 import { type ReactNode, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { type DesktopAppId, type Viewport, createWindowState, getViewportScale, topVisibleWindow, windowReducer } from "@/lib/window-manager";
-import BrowserApp from "@/components/browser/BrowserApp";
+import BrowserApp, { type BrowserRequest } from "@/components/browser/BrowserApp";
 import styles from "./DesktopShell.module.css";
 
 type Props = {
@@ -18,7 +18,8 @@ type Props = {
   openRequest?: AppOpenRequest | null;
 };
 
-export type AppOpenRequest = { app: DesktopAppId; id: number };
+// url: for Chrome, the site page to show (the room's Projects and Portfolio links).
+export type AppOpenRequest = { app: DesktopAppId; id: number; url?: string };
 
 const appLabels: Record<DesktopAppId | "slippi", string> = {
   chrome: "Portfolio in Chrome",
@@ -102,13 +103,14 @@ export default function DesktopShell({ portfolio, files, messages, photos, onRes
   }, [openRequest, viewport]);
 
   const openApp = (app: DesktopAppId) => onAction({ type: "open", app, viewport });
+  const browserRequest = useMemo<BrowserRequest | null>(() => openRequest?.app === "chrome" && openRequest.url ? { url: openRequest.url, id: openRequest.id } : null, [openRequest]);
   const windowContent = useMemo(() => ({
-    chrome: <BrowserApp portfolio={portfolio} />,
+    chrome: <BrowserApp portfolio={portfolio} request={browserRequest} />,
     files: <div data-desktop-scroll className={styles.appContent}>{files}</div>,
     photos: <div data-desktop-scroll className={styles.appContent}>{photos}</div>,
     messages: <div className={styles.messageContent}>{messages}</div>,
     settings: <div className={styles.settingsContent}><h2>Settings</h2><p>Accessibility</p><label className={styles.motionControl}><strong>Reduce motion</strong><input type="checkbox" checked={reducedMotion} onChange={(event) => onReducedMotionChange(event.target.checked)} aria-label="Reduce motion"/><span className={styles.switch} aria-hidden="true"/></label></div>,
-  }), [files, messages, photos, onReducedMotionChange, portfolio, reducedMotion]);
+  }), [browserRequest, files, messages, photos, onReducedMotionChange, portfolio, reducedMotion]);
 
   return <section ref={rootRef} tabIndex={-1} onFocusCapture={(event) => {
     const target = event.target;

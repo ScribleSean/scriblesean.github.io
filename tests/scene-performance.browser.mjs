@@ -16,11 +16,11 @@ try {
   ].filter(device => !process.env.TEST_DEVICE || device.name === process.env.TEST_DEVICE)) {
     const context = await browser.newContext(device);
     const page = await context.newPage();
-    let youtubeRequests = 0;
+    let clipRequests = 0;
     // With reduced motion the video stays paused, and YouTube's script loads only once it plays.
-    const expectedYoutube = device.reducedMotion === 'reduce' ? 0 : 1;
-    page.on('request', r => { if (r.url().includes('youtube.com/iframe_api')) youtubeRequests++; });
-    await context.route(/youtube|ytimg|googlevideo/, route => route.abort());
+    // The clip is a file on this site; nothing loads from YouTube any more.
+    const thirdPartyVideo = [];
+    page.on('request', r => { if (/youtube|ytimg|googlevideo/.test(r.url())) thirdPartyVideo.push(r.url()); if (r.url().includes('/scene/melee-loop.mp4')) clipRequests++; });
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.addInitScript(() => {
@@ -68,13 +68,13 @@ try {
       assert.equal(after, before, `${device.name}: ${label} must stop rendering when idle`);
     };
     await settle('room');
-    assert.equal(youtubeRequests, expectedYoutube, 'Video must initialize on first load, unless reduced motion keeps it paused');
+    assert.deepEqual(thirdPartyVideo, [], 'The CRT clip must not load anything from YouTube');
     const canvas = await page.locator('canvas').evaluate(c => ({ width: c.width, height: c.height }));
     assert(canvas.width <= device.viewport.width * device.deviceScaleFactor + 2, 'Canvas exceeds physical display width');
     const buffers = await page.evaluate(() => window.__scenePerf.buffers);
     await page.getByRole('button', { name: /^Go to the desk$/ }).click();
     await settle('desk');
-    assert.equal(youtubeRequests, expectedYoutube, 'Approach should initialize video once');
+    assert.deepEqual(thirdPartyVideo, [], 'Approach must not load anything from YouTube');
     const geometryRebuiltOnApproach = (await page.evaluate(() => window.__scenePerf.buffers)) !== buffers;
     await page.getByRole('button', { name: 'Enter the CRT', exact: true }).click();
     // With the "fullscreen" phone setting the room unmounts behind a flat desktop and redraws on the way back.
@@ -112,8 +112,8 @@ try {
     await settle('back');
     // The CRT path keeps its first player. The flat path mounts the player twice more (flat desktop, then the room),
     // and each mount asks for the API again only if the last load failed, so at most one request per mount.
-    if (flat) assert(youtubeRequests <= 3, `Flat phone desktop loaded the player API ${youtubeRequests} times`);
-    else assert.equal(youtubeRequests, expectedYoutube, 'Returning to room must keep the initialized player');
+    assert.deepEqual(thirdPartyVideo, [], 'Returning to the room must not load anything from YouTube');
+    assert(clipRequests <= (flat ? 8 : 4), `The clip was requested ${clipRequests} times`);
     assert.deepEqual(errors, []);
     results.push({ device: device.name, canvas, idleDraws: 0, geometryRebuiltOnApproach, lastFrame: await page.evaluate(() => window.__scenePerf.lastFrame) });
     await context.close();

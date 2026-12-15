@@ -15,7 +15,7 @@ export async function GET() {
       <div style={{ height: "100%", width: "100%", display: "flex", alignItems: "center", gap: 48, backgroundColor: "#edeae5", color: "#292d28", padding: "56px 64px", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
           <div style={{ display: "flex", fontSize: 92, fontWeight: 700, letterSpacing: "-4px", lineHeight: 1 }}>Sean Arackal</div>
-          <div style={{ display: "flex", marginTop: 26, fontSize: 38, lineHeight: 1.25, color: "#292d28" }}>I build AI agents and the tools around them.</div>
+          <div style={{ display: "flex", marginTop: 26, fontSize: 38, lineHeight: 1.25, color: "#292d28" }}>Projects, experience and résumé.</div>
           <div style={{ display: "flex", marginTop: 40, fontSize: 24, color: "#5b6056" }}>{new URL(siteUrl).host}</div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img>. */}
