@@ -3,7 +3,8 @@
 import type { MouseEvent, ReactNode } from "react";
 import Link from "next/link";
 import { contact, education, projects, resumeExperience } from "@/data/resume";
-import { featuredProjects } from "@/data/featured-projects";
+import { featuredProjects, projectPages } from "@/data/featured-projects";
+import { featuredFun } from "@/data/fun-projects";
 import { pullRequests } from "@/data/open-source";
 import OpenSourceContributions from "@/components/contributions/OpenSourceContributions";
 import FeaturedGrid from "@/components/projects/FeaturedGrid";
@@ -26,7 +27,7 @@ const external = { target: "_blank", rel: "noreferrer" } as const;
 const building = featuredProjects.find((project) => /progress/i.test(project.status));
 const facts = [
   { label: "Open to", value: "AI roles" },
-  { label: "Based in", value: contact.location },
+  { label: "Projects", value: `${projectPages.length + featuredFun.length} featured below` },
   { label: "Studied", value: `CS, WPI ’26 · ${education.honors}` },
   ...(building ? [{ label: "Building now", value: building.name }] : []),
 ];
