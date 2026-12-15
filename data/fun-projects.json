@@ -16,6 +16,20 @@
       "featured": true
     },
     {
+      "slug": "cantolingo",
+      "name": "Cantolingo",
+      "line": "A Cantonese course for English speakers: short lessons, Jyutping, real audio, spaced review.",
+      "kind": "Web app · invite only",
+      "href": "https://canto.arackal.org/",
+      "featured": true,
+      "image": {
+        "src": "/projects/fun/cantolingo.jpg",
+        "width": 1280,
+        "height": 720,
+        "alt": "A Cantolingo lesson: three Cantonese lines in Jyutping with audio buttons, the answer Pretty good marked correct, and a Continue button."
+      }
+    },
+    {
       "slug": "cs2-fog-model",
       "name": "CS2 fog model",
       "line": "Guesses where hidden enemies are in Counter-Strike 2 from one player's point of view.",

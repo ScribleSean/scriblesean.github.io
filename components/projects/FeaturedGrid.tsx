@@ -61,7 +61,7 @@ export default function FeaturedGrid({ newTab = false, teasers = true, headingLe
             <p className={styles.meta}>
               <span>{project.kind}</span>
               {/* The link's ::after covers the whole card, so a click anywhere plays. */}
-              {project.href && <a className={`${styles.cardLink} ${styles.play}`} href={project.href} target="_blank" rel="noreferrer">Play {project.name} ↗</a>}
+              {project.href && <a className={`${styles.cardLink} ${styles.play}`} href={project.href} target="_blank" rel="noreferrer">{/game/i.test(project.kind) ? "Play" : "Open"} {project.name} ↗</a>}
             </p>
           </div>
         </li>
